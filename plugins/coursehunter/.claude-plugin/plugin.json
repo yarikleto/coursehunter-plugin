@@ -1,0 +1,10 @@
+{
+  "name": "coursehunter",
+  "version": "1.0.0",
+  "description": "Find CourseHunter courses for a goal, build a learning path and turn it into a local study app.",
+  "author": {
+    "name": "CourseHunter Tools contributors"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/yarikleto/coursehunter-plugin"
+}

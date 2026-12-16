@@ -1,0 +1,1546 @@
+{
+ "fetched": "2026-11-21",
+ "topics": [
+  {
+   "slug": "data",
+   "name": "Анализ и инженерия данных - Видеоуроки, Курсы, Туториалы",
+   "categories": [
+    "d3-js",
+    "elasticsearch",
+    "grafana",
+    "power-bi",
+    "sql",
+    "glubokoe-obuchenie",
+    "mashinnoe-obuchenie",
+    "obrabotka-i-analiz-dannyh"
+   ]
+  },
+  {
+   "slug": "security",
+   "name": "Кибербезопасность и этичный хакинг - Видеоуроки, Курсы",
+   "categories": [
+    "informacionnaya-bezopasnost",
+    "security-hacker"
+   ]
+  },
+  {
+   "slug": "career",
+   "name": "Карьера в IT - Видеоуроки, Курсы, Туториалы",
+   "categories": [
+    "english-language",
+    "konferencii",
+    "podgotovka-k-sobesedovaniyu"
+   ]
+  },
+  {
+   "slug": "ai",
+   "name": "ИИ - Видеоуроки, Курсы, Туториалы",
+   "categories": [
+    "ai-for-business",
+    "ai-agents",
+    "ai-engineering",
+    "ai-coding",
+    "chatgpt",
+    "claude-code",
+    "cursor",
+    "llm",
+    "local-llm",
+    "mcp",
+    "midjourney",
+    "rag",
+    "vibe-coding",
+    "glubokoe-obuchenie",
+    "drugoe-ii-videouroki-kursy-tutorialy",
+    "kompyuternoe-zrenie",
+    "mashinnoe-obuchenie",
+    "obrabotka-estestvennogo-yazyka"
+   ]
+  },
+  {
+   "slug": "dev-ops",
+   "name": "DevOps - видеоуроки смотреть онлайн",
+   "categories": [
+    "ansible",
+    "aws",
+    "azure",
+    "docker",
+    "git",
+    "github",
+    "gitlab",
+    "google-cloud",
+    "grafana",
+    "jenkins",
+    "kubernetes",
+    "linux",
+    "nginx",
+    "terraform",
+    "drugoe-devops"
+   ]
+  },
+  {
+   "slug": "tools",
+   "name": "Tools. Курсы по вспомогательным технологиям",
+   "categories": [
+    "atom",
+    "babel",
+    "komandnaya-stroka",
+    "chrome-devtools",
+    "elasticsearch",
+    "electron",
+    "flux",
+    "gatsby",
+    "graphql",
+    "grep",
+    "grunt",
+    "gulp",
+    "hibernate-orm",
+    "intellij-idea",
+    "jira",
+    "apache-maven",
+    "npm",
+    "opencv",
+    "phpstorm",
+    "power-bi",
+    "redux",
+    "salt",
+    "socket-io",
+    "svn",
+    "vim",
+    "visual-studio-code",
+    "vite",
+    "webflow",
+    "webpack",
+    "yarn",
+    "drugoe-tools",
+    "sborki-gotovye-resheniya"
+   ]
+  },
+  {
+   "slug": "mobile-development",
+   "name": "Разработка мобильных приложений - Видеоуроки",
+   "categories": [
+    "core-data",
+    "dart-i-flutter",
+    "ionic",
+    "nativescript",
+    "progressive-web-app-pwa",
+    "react-native",
+    "swift",
+    "xamarin",
+    "drugoe-razrabotka-mobilnyh-prilozheniy"
+   ]
+  },
+  {
+   "slug": "gamedev",
+   "name": "Видеоуроки по разработке компютерных игр",
+   "categories": [
+    "unity",
+    "unreal-engine",
+    "drugoe-gamedev"
+   ]
+  },
+  {
+   "slug": "blockchain",
+   "name": "Blockchain - Видеоуроки, курсы, туториалы",
+   "categories": [
+    "decentralizovannye-prilozheniya-dapps-web-3",
+    "drugoe-blockchain",
+    "kriptovalyuty"
+   ]
+  },
+  {
+   "slug": "testirovanie-quality-assurance-qa",
+   "name": "Видеокурсы для QA (Тестирование) - Смотреть онлайн",
+   "categories": [
+    "appium",
+    "cypress",
+    "playwright",
+    "postman",
+    "protractor",
+    "selenium",
+    "webdriverio",
+    "drugoe-qa"
+   ]
+  },
+  {
+   "slug": "graphic",
+   "name": "Видеоуроки по графике - Смотреть онлайн",
+   "categories": [
+    "adobe-xd",
+    "after-effects",
+    "blender",
+    "cinema-4d",
+    "coreldraw",
+    "figma",
+    "illustrator",
+    "lightroom",
+    "opengl-shading-language-glsl",
+    "photoshop",
+    "sketch",
+    "video",
+    "zbrush",
+    "drugoe-graphic"
+   ]
+  },
+  {
+   "slug": "marketing",
+   "name": "Интернет-Маркетинг - Видеоуроки, курсы, туториалы",
+   "categories": [
+    "seo",
+    "drugoe-marketing"
+   ]
+  },
+  {
+   "slug": "systemprogramming",
+   "name": "System programming (Системное программирование)",
+   "categories": [
+    "c",
+    "rust",
+    "webassembly",
+    "drugoe-system-programming",
+    "yazyk-c-si"
+   ]
+  },
+  {
+   "slug": "frontend",
+   "name": "Видеоуроки Front-end",
+   "categories": [
+    "angular",
+    "angularjs",
+    "backbone-js",
+    "barba-js",
+    "css",
+    "d3-js",
+    "elm",
+    "ember",
+    "html",
+    "javascript",
+    "jquery",
+    "next-js",
+    "reactjs",
+    "rxjs",
+    "single-spa",
+    "svelte",
+    "three-js",
+    "typescript",
+    "vue",
+    "webgl",
+    "webrtc",
+    "drugoe-frontend"
+   ]
+  },
+  {
+   "slug": "backend",
+   "name": "Видеоуроки Back-end",
+   "categories": [
+    "c-sharp-c",
+    "deno",
+    "django",
+    "elixir",
+    "firebase",
+    "google-go",
+    "java",
+    "laravel",
+    "mongodb",
+    "nestjs",
+    "nodejs",
+    "nuxt",
+    "phoenix",
+    "php",
+    "python",
+    "redis",
+    "ruby",
+    "ror",
+    "scala",
+    "silex",
+    "slim",
+    "spring",
+    "spring-boot",
+    "spring-cloud",
+    "spring-data",
+    "spring-hateoas",
+    "spring-integration",
+    "spring-mvc",
+    "spring-security",
+    "sql",
+    "symfony",
+    "yii",
+    "drugoe-backend"
+   ]
+  },
+  {
+   "slug": "cms",
+   "name": "Видеокурсы по разным CMS",
+   "categories": [
+    "1c-bitriks",
+    "drupal",
+    "joomla",
+    "magento",
+    "modx",
+    "opencart",
+    "shopify",
+    "wordpress"
+   ]
+  }
+ ],
+ "categories": {
+  "1c-bitriks": {
+   "slug": "1c-bitriks",
+   "name": "1C-Битрикс",
+   "topics": [
+    "cms"
+   ]
+  },
+  "adobe-xd": {
+   "slug": "adobe-xd",
+   "name": "Adobe XD",
+   "topics": [
+    "graphic"
+   ]
+  },
+  "after-effects": {
+   "slug": "after-effects",
+   "name": "After Effects",
+   "topics": [
+    "graphic"
+   ]
+  },
+  "ai-for-business": {
+   "slug": "ai-for-business",
+   "name": "AI для бизнеса",
+   "topics": [
+    "ai"
+   ]
+  },
+  "ai-agents": {
+   "slug": "ai-agents",
+   "name": "AI-агенты",
+   "topics": [
+    "ai"
+   ]
+  },
+  "ai-engineering": {
+   "slug": "ai-engineering",
+   "name": "AI-инженерия",
+   "topics": [
+    "ai"
+   ]
+  },
+  "ai-coding": {
+   "slug": "ai-coding",
+   "name": "AI-кодинг",
+   "topics": [
+    "ai"
+   ]
+  },
+  "angular": {
+   "slug": "angular",
+   "name": "Angular",
+   "topics": [
+    "frontend"
+   ]
+  },
+  "angularjs": {
+   "slug": "angularjs",
+   "name": "AngularJS",
+   "topics": [
+    "frontend"
+   ]
+  },
+  "ansible": {
+   "slug": "ansible",
+   "name": "Ansible",
+   "topics": [
+    "dev-ops"
+   ]
+  },
+  "appium": {
+   "slug": "appium",
+   "name": "Appium",
+   "topics": [
+    "testirovanie-quality-assurance-qa"
+   ]
+  },
+  "atom": {
+   "slug": "atom",
+   "name": "Atom",
+   "topics": [
+    "tools"
+   ]
+  },
+  "aws": {
+   "slug": "aws",
+   "name": "AWS",
+   "topics": [
+    "dev-ops"
+   ]
+  },
+  "azure": {
+   "slug": "azure",
+   "name": "Azure",
+   "topics": [
+    "dev-ops"
+   ]
+  },
+  "babel": {
+   "slug": "babel",
+   "name": "Babel",
+   "topics": [
+    "tools"
+   ]
+  },
+  "backbone-js": {
+   "slug": "backbone-js",
+   "name": "Backbone",
+   "topics": [
+    "frontend"
+   ]
+  },
+  "barba-js": {
+   "slug": "barba-js",
+   "name": "barba.js",
+   "topics": [
+    "frontend"
+   ]
+  },
+  "komandnaya-stroka": {
+   "slug": "komandnaya-stroka",
+   "name": "Bash - Командная строка",
+   "topics": [
+    "tools"
+   ]
+  },
+  "blender": {
+   "slug": "blender",
+   "name": "Blender",
+   "topics": [
+    "graphic"
+   ]
+  },
+  "c-sharp-c": {
+   "slug": "c-sharp-c",
+   "name": "C Sharp (C#)",
+   "topics": [
+    "backend"
+   ]
+  },
+  "c": {
+   "slug": "c",
+   "name": "C++",
+   "topics": [
+    "systemprogramming"
+   ]
+  },
+  "chatgpt": {
+   "slug": "chatgpt",
+   "name": "ChatGPT",
+   "topics": [
+    "ai"
+   ]
+  },
+  "chrome-devtools": {
+   "slug": "chrome-devtools",
+   "name": "Chrome DevTools",
+   "topics": [
+    "tools"
+   ]
+  },
+  "cinema-4d": {
+   "slug": "cinema-4d",
+   "name": "Cinema 4D",
+   "topics": [
+    "graphic"
+   ]
+  },
+  "claude-code": {
+   "slug": "claude-code",
+   "name": "Claude Code",
+   "topics": [
+    "ai"
+   ]
+  },
+  "core-data": {
+   "slug": "core-data",
+   "name": "Core Data",
+   "topics": [
+    "mobile-development"
+   ]
+  },
+  "coreldraw": {
+   "slug": "coreldraw",
+   "name": "CorelDRAW",
+   "topics": [
+    "graphic"
+   ]
+  },
+  "css": {
+   "slug": "css",
+   "name": "CSS",
+   "topics": [
+    "frontend"
+   ]
+  },
+  "cursor": {
+   "slug": "cursor",
+   "name": "Cursor",
+   "topics": [
+    "ai"
+   ]
+  },
+  "cypress": {
+   "slug": "cypress",
+   "name": "Cypress",
+   "topics": [
+    "testirovanie-quality-assurance-qa"
+   ]
+  },
+  "d3-js": {
+   "slug": "d3-js",
+   "name": "D3.js",
+   "topics": [
+    "data",
+    "frontend"
+   ]
+  },
+  "dart-i-flutter": {
+   "slug": "dart-i-flutter",
+   "name": "Dart и Flutter",
+   "topics": [
+    "mobile-development"
+   ]
+  },
+  "deno": {
+   "slug": "deno",
+   "name": "Deno",
+   "topics": [
+    "backend"
+   ]
+  },
+  "django": {
+   "slug": "django",
+   "name": "Django",
+   "topics": [
+    "backend"
+   ]
+  },
+  "docker": {
+   "slug": "docker",
+   "name": "Docker",
+   "topics": [
+    "dev-ops"
+   ]
+  },
+  "drupal": {
+   "slug": "drupal",
+   "name": "Drupal",
+   "topics": [
+    "cms"
+   ]
+  },
+  "elasticsearch": {
+   "slug": "elasticsearch",
+   "name": "Elasticsearch",
+   "topics": [
+    "data",
+    "tools"
+   ]
+  },
+  "electron": {
+   "slug": "electron",
+   "name": "Electron",
+   "topics": [
+    "tools"
+   ]
+  },
+  "elixir": {
+   "slug": "elixir",
+   "name": "Elixir",
+   "topics": [
+    "backend"
+   ]
+  },
+  "elm": {
+   "slug": "elm",
+   "name": "Elm",
+   "topics": [
+    "frontend"
+   ]
+  },
+  "ember": {
+   "slug": "ember",
+   "name": "Ember",
+   "topics": [
+    "frontend"
+   ]
+  },
+  "figma": {
+   "slug": "figma",
+   "name": "Figma",
+   "topics": [
+    "graphic"
+   ]
+  },
+  "firebase": {
+   "slug": "firebase",
+   "name": "Firebase",
+   "topics": [
+    "backend"
+   ]
+  },
+  "flux": {
+   "slug": "flux",
+   "name": "Flux",
+   "topics": [
+    "tools"
+   ]
+  },
+  "gatsby": {
+   "slug": "gatsby",
+   "name": "Gatsby",
+   "topics": [
+    "tools"
+   ]
+  },
+  "git": {
+   "slug": "git",
+   "name": "Git",
+   "topics": [
+    "dev-ops"
+   ]
+  },
+  "github": {
+   "slug": "github",
+   "name": "GitHub",
+   "topics": [
+    "dev-ops"
+   ]
+  },
+  "gitlab": {
+   "slug": "gitlab",
+   "name": "Gitlab",
+   "topics": [
+    "dev-ops"
+   ]
+  },
+  "google-go": {
+   "slug": "google-go",
+   "name": "Golang (Google Go)",
+   "topics": [
+    "backend"
+   ]
+  },
+  "google-cloud": {
+   "slug": "google-cloud",
+   "name": "Google Cloud",
+   "topics": [
+    "dev-ops"
+   ]
+  },
+  "grafana": {
+   "slug": "grafana",
+   "name": "Grafana",
+   "topics": [
+    "data",
+    "dev-ops"
+   ]
+  },
+  "graphql": {
+   "slug": "graphql",
+   "name": "GraphQL",
+   "topics": [
+    "tools"
+   ]
+  },
+  "grep": {
+   "slug": "grep",
+   "name": "Grep",
+   "topics": [
+    "tools"
+   ]
+  },
+  "grunt": {
+   "slug": "grunt",
+   "name": "Grunt",
+   "topics": [
+    "tools"
+   ]
+  },
+  "gulp": {
+   "slug": "gulp",
+   "name": "Gulp",
+   "topics": [
+    "tools"
+   ]
+  },
+  "hibernate-orm": {
+   "slug": "hibernate-orm",
+   "name": "Hibernate ORM",
+   "topics": [
+    "tools"
+   ]
+  },
+  "html": {
+   "slug": "html",
+   "name": "HTML",
+   "topics": [
+    "frontend"
+   ]
+  },
+  "illustrator": {
+   "slug": "illustrator",
+   "name": "Illustrator",
+   "topics": [
+    "graphic"
+   ]
+  },
+  "intellij-idea": {
+   "slug": "intellij-idea",
+   "name": "IntelliJ IDEA",
+   "topics": [
+    "tools"
+   ]
+  },
+  "ionic": {
+   "slug": "ionic",
+   "name": "Ionic",
+   "topics": [
+    "mobile-development"
+   ]
+  },
+  "java": {
+   "slug": "java",
+   "name": "Java",
+   "topics": [
+    "backend"
+   ]
+  },
+  "javascript": {
+   "slug": "javascript",
+   "name": "JavaScript",
+   "topics": [
+    "frontend"
+   ]
+  },
+  "jenkins": {
+   "slug": "jenkins",
+   "name": "Jenkins",
+   "topics": [
+    "dev-ops"
+   ]
+  },
+  "jira": {
+   "slug": "jira",
+   "name": "Jira",
+   "topics": [
+    "tools"
+   ]
+  },
+  "joomla": {
+   "slug": "joomla",
+   "name": "Joomla",
+   "topics": [
+    "cms"
+   ]
+  },
+  "jquery": {
+   "slug": "jquery",
+   "name": "JQuery",
+   "topics": [
+    "frontend"
+   ]
+  },
+  "kubernetes": {
+   "slug": "kubernetes",
+   "name": "Kubernetes",
+   "topics": [
+    "dev-ops"
+   ]
+  },
+  "laravel": {
+   "slug": "laravel",
+   "name": "Laravel",
+   "topics": [
+    "backend"
+   ]
+  },
+  "lightroom": {
+   "slug": "lightroom",
+   "name": "Lightroom",
+   "topics": [
+    "graphic"
+   ]
+  },
+  "linux": {
+   "slug": "linux",
+   "name": "Linux",
+   "topics": [
+    "dev-ops"
+   ]
+  },
+  "llm": {
+   "slug": "llm",
+   "name": "LLM (большие языковые модели)",
+   "topics": [
+    "ai"
+   ]
+  },
+  "local-llm": {
+   "slug": "local-llm",
+   "name": "LLM локально (Ollama, LM Studio)",
+   "topics": [
+    "ai"
+   ]
+  },
+  "magento": {
+   "slug": "magento",
+   "name": "Magento",
+   "topics": [
+    "cms"
+   ]
+  },
+  "apache-maven": {
+   "slug": "apache-maven",
+   "name": "Maven",
+   "topics": [
+    "tools"
+   ]
+  },
+  "mcp": {
+   "slug": "mcp",
+   "name": "MCP (Model Context Protocol)",
+   "topics": [
+    "ai"
+   ]
+  },
+  "midjourney": {
+   "slug": "midjourney",
+   "name": "Midjourney",
+   "topics": [
+    "ai"
+   ]
+  },
+  "modx": {
+   "slug": "modx",
+   "name": "MODX",
+   "topics": [
+    "cms"
+   ]
+  },
+  "mongodb": {
+   "slug": "mongodb",
+   "name": "MongoDB",
+   "topics": [
+    "backend"
+   ]
+  },
+  "nativescript": {
+   "slug": "nativescript",
+   "name": "NativeScript",
+   "topics": [
+    "mobile-development"
+   ]
+  },
+  "nestjs": {
+   "slug": "nestjs",
+   "name": "NestJS",
+   "topics": [
+    "backend"
+   ]
+  },
+  "next-js": {
+   "slug": "next-js",
+   "name": "Next.js",
+   "topics": [
+    "frontend"
+   ]
+  },
+  "nginx": {
+   "slug": "nginx",
+   "name": "Nginx",
+   "topics": [
+    "dev-ops"
+   ]
+  },
+  "nodejs": {
+   "slug": "nodejs",
+   "name": "Node.js",
+   "topics": [
+    "backend"
+   ]
+  },
+  "npm": {
+   "slug": "npm",
+   "name": "NPM",
+   "topics": [
+    "tools"
+   ]
+  },
+  "nuxt": {
+   "slug": "nuxt",
+   "name": "Nuxt",
+   "topics": [
+    "backend"
+   ]
+  },
+  "opencart": {
+   "slug": "opencart",
+   "name": "OpenCart",
+   "topics": [
+    "cms"
+   ]
+  },
+  "opencv": {
+   "slug": "opencv",
+   "name": "OpenCV",
+   "topics": [
+    "tools"
+   ]
+  },
+  "opengl-shading-language-glsl": {
+   "slug": "opengl-shading-language-glsl",
+   "name": "OpenGL Shading Language (GLSL)",
+   "topics": [
+    "graphic"
+   ]
+  },
+  "phoenix": {
+   "slug": "phoenix",
+   "name": "Phoenix",
+   "topics": [
+    "backend"
+   ]
+  },
+  "photoshop": {
+   "slug": "photoshop",
+   "name": "Photoshop",
+   "topics": [
+    "graphic"
+   ]
+  },
+  "php": {
+   "slug": "php",
+   "name": "PHP",
+   "topics": [
+    "backend"
+   ]
+  },
+  "phpstorm": {
+   "slug": "phpstorm",
+   "name": "PhpStorm",
+   "topics": [
+    "tools"
+   ]
+  },
+  "playwright": {
+   "slug": "playwright",
+   "name": "Playwright",
+   "topics": [
+    "testirovanie-quality-assurance-qa"
+   ]
+  },
+  "postman": {
+   "slug": "postman",
+   "name": "Postman",
+   "topics": [
+    "testirovanie-quality-assurance-qa"
+   ]
+  },
+  "power-bi": {
+   "slug": "power-bi",
+   "name": "Power BI",
+   "topics": [
+    "data",
+    "tools"
+   ]
+  },
+  "progressive-web-app-pwa": {
+   "slug": "progressive-web-app-pwa",
+   "name": "Progressive Web App (PWA)",
+   "topics": [
+    "mobile-development"
+   ]
+  },
+  "protractor": {
+   "slug": "protractor",
+   "name": "Protractor",
+   "topics": [
+    "testirovanie-quality-assurance-qa"
+   ]
+  },
+  "python": {
+   "slug": "python",
+   "name": "Python",
+   "topics": [
+    "backend"
+   ]
+  },
+  "rag": {
+   "slug": "rag",
+   "name": "RAG",
+   "topics": [
+    "ai"
+   ]
+  },
+  "react-native": {
+   "slug": "react-native",
+   "name": "React Native",
+   "topics": [
+    "mobile-development"
+   ]
+  },
+  "reactjs": {
+   "slug": "reactjs",
+   "name": "React.js",
+   "topics": [
+    "frontend"
+   ]
+  },
+  "redis": {
+   "slug": "redis",
+   "name": "Redis",
+   "topics": [
+    "backend"
+   ]
+  },
+  "redux": {
+   "slug": "redux",
+   "name": "Redux",
+   "topics": [
+    "tools"
+   ]
+  },
+  "ruby": {
+   "slug": "ruby",
+   "name": "Ruby",
+   "topics": [
+    "backend"
+   ]
+  },
+  "ror": {
+   "slug": "ror",
+   "name": "Ruby on Rails",
+   "topics": [
+    "backend"
+   ]
+  },
+  "rust": {
+   "slug": "rust",
+   "name": "Rust",
+   "topics": [
+    "systemprogramming"
+   ]
+  },
+  "rxjs": {
+   "slug": "rxjs",
+   "name": "RxJS",
+   "topics": [
+    "frontend"
+   ]
+  },
+  "salt": {
+   "slug": "salt",
+   "name": "Salt",
+   "topics": [
+    "tools"
+   ]
+  },
+  "scala": {
+   "slug": "scala",
+   "name": "Scala",
+   "topics": [
+    "backend"
+   ]
+  },
+  "selenium": {
+   "slug": "selenium",
+   "name": "Selenium",
+   "topics": [
+    "testirovanie-quality-assurance-qa"
+   ]
+  },
+  "seo": {
+   "slug": "seo",
+   "name": "SEO",
+   "topics": [
+    "marketing"
+   ]
+  },
+  "shopify": {
+   "slug": "shopify",
+   "name": "Shopify",
+   "topics": [
+    "cms"
+   ]
+  },
+  "silex": {
+   "slug": "silex",
+   "name": "Silex",
+   "topics": [
+    "backend"
+   ]
+  },
+  "single-spa": {
+   "slug": "single-spa",
+   "name": "single-spa",
+   "topics": [
+    "frontend"
+   ]
+  },
+  "sketch": {
+   "slug": "sketch",
+   "name": "Sketch",
+   "topics": [
+    "graphic"
+   ]
+  },
+  "slim": {
+   "slug": "slim",
+   "name": "Slim",
+   "topics": [
+    "backend"
+   ]
+  },
+  "socket-io": {
+   "slug": "socket-io",
+   "name": "Socket.IO",
+   "topics": [
+    "tools"
+   ]
+  },
+  "spring": {
+   "slug": "spring",
+   "name": "Spring",
+   "topics": [
+    "backend"
+   ]
+  },
+  "spring-boot": {
+   "slug": "spring-boot",
+   "name": "Spring Boot",
+   "topics": [
+    "backend"
+   ]
+  },
+  "spring-cloud": {
+   "slug": "spring-cloud",
+   "name": "Spring Cloud",
+   "topics": [
+    "backend"
+   ]
+  },
+  "spring-data": {
+   "slug": "spring-data",
+   "name": "Spring Data",
+   "topics": [
+    "backend"
+   ]
+  },
+  "spring-hateoas": {
+   "slug": "spring-hateoas",
+   "name": "Spring HATEOAS",
+   "topics": [
+    "backend"
+   ]
+  },
+  "spring-integration": {
+   "slug": "spring-integration",
+   "name": "Spring Integration",
+   "topics": [
+    "backend"
+   ]
+  },
+  "spring-mvc": {
+   "slug": "spring-mvc",
+   "name": "Spring MVC",
+   "topics": [
+    "backend"
+   ]
+  },
+  "spring-security": {
+   "slug": "spring-security",
+   "name": "Spring Security",
+   "topics": [
+    "backend"
+   ]
+  },
+  "sql": {
+   "slug": "sql",
+   "name": "SQL",
+   "topics": [
+    "data",
+    "backend"
+   ]
+  },
+  "svelte": {
+   "slug": "svelte",
+   "name": "Svelte",
+   "topics": [
+    "frontend"
+   ]
+  },
+  "svn": {
+   "slug": "svn",
+   "name": "SVN",
+   "topics": [
+    "tools"
+   ]
+  },
+  "swift": {
+   "slug": "swift",
+   "name": "Swift",
+   "topics": [
+    "mobile-development"
+   ]
+  },
+  "symfony": {
+   "slug": "symfony",
+   "name": "Symfony",
+   "topics": [
+    "backend"
+   ]
+  },
+  "terraform": {
+   "slug": "terraform",
+   "name": "Terraform",
+   "topics": [
+    "dev-ops"
+   ]
+  },
+  "three-js": {
+   "slug": "three-js",
+   "name": "Three.js",
+   "topics": [
+    "frontend"
+   ]
+  },
+  "typescript": {
+   "slug": "typescript",
+   "name": "TypeScript",
+   "topics": [
+    "frontend"
+   ]
+  },
+  "unity": {
+   "slug": "unity",
+   "name": "Unity",
+   "topics": [
+    "gamedev"
+   ]
+  },
+  "unreal-engine": {
+   "slug": "unreal-engine",
+   "name": "Unreal Engine",
+   "topics": [
+    "gamedev"
+   ]
+  },
+  "video": {
+   "slug": "video",
+   "name": "Video/3D",
+   "topics": [
+    "graphic"
+   ]
+  },
+  "vim": {
+   "slug": "vim",
+   "name": "VIM",
+   "topics": [
+    "tools"
+   ]
+  },
+  "visual-studio-code": {
+   "slug": "visual-studio-code",
+   "name": "Visual Studio Code",
+   "topics": [
+    "tools"
+   ]
+  },
+  "vite": {
+   "slug": "vite",
+   "name": "Vite",
+   "topics": [
+    "tools"
+   ]
+  },
+  "vue": {
+   "slug": "vue",
+   "name": "Vue",
+   "topics": [
+    "frontend"
+   ]
+  },
+  "webassembly": {
+   "slug": "webassembly",
+   "name": "WebAssembly",
+   "topics": [
+    "systemprogramming"
+   ]
+  },
+  "webdriverio": {
+   "slug": "webdriverio",
+   "name": "WebdriverIO",
+   "topics": [
+    "testirovanie-quality-assurance-qa"
+   ]
+  },
+  "webflow": {
+   "slug": "webflow",
+   "name": "Webflow",
+   "topics": [
+    "tools"
+   ]
+  },
+  "webgl": {
+   "slug": "webgl",
+   "name": "WebGL",
+   "topics": [
+    "frontend"
+   ]
+  },
+  "webpack": {
+   "slug": "webpack",
+   "name": "Webpack",
+   "topics": [
+    "tools"
+   ]
+  },
+  "webrtc": {
+   "slug": "webrtc",
+   "name": "WebRTC",
+   "topics": [
+    "frontend"
+   ]
+  },
+  "wordpress": {
+   "slug": "wordpress",
+   "name": "Wordpress",
+   "topics": [
+    "cms"
+   ]
+  },
+  "xamarin": {
+   "slug": "xamarin",
+   "name": "Xamarin",
+   "topics": [
+    "mobile-development"
+   ]
+  },
+  "yarn": {
+   "slug": "yarn",
+   "name": "Yarn",
+   "topics": [
+    "tools"
+   ]
+  },
+  "yii": {
+   "slug": "yii",
+   "name": "Yii",
+   "topics": [
+    "backend"
+   ]
+  },
+  "zbrush": {
+   "slug": "zbrush",
+   "name": "ZBrush",
+   "topics": [
+    "graphic"
+   ]
+  },
+  "english-language": {
+   "slug": "english-language",
+   "name": "Английский язык",
+   "topics": [
+    "career"
+   ]
+  },
+  "vibe-coding": {
+   "slug": "vibe-coding",
+   "name": "Вайб-кодинг",
+   "topics": [
+    "ai"
+   ]
+  },
+  "glubokoe-obuchenie": {
+   "slug": "glubokoe-obuchenie",
+   "name": "Глубокое обучение",
+   "topics": [
+    "data",
+    "ai"
+   ]
+  },
+  "decentralizovannye-prilozheniya-dapps-web-3": {
+   "slug": "decentralizovannye-prilozheniya-dapps-web-3",
+   "name": "Децентрализованные приложения (dApps) / 'Web 3'",
+   "topics": [
+    "blockchain"
+   ]
+  },
+  "drugoe-blockchain": {
+   "slug": "drugoe-blockchain",
+   "name": "Другоe (Blockchain)",
+   "topics": [
+    "blockchain"
+   ]
+  },
+  "drugoe": {
+   "slug": "drugoe",
+   "name": "Другое",
+   "topics": []
+  },
+  "drugoe-backend": {
+   "slug": "drugoe-backend",
+   "name": "Другое (Backend)",
+   "topics": [
+    "backend"
+   ]
+  },
+  "drugoe-devops": {
+   "slug": "drugoe-devops",
+   "name": "Другое (Devops)",
+   "topics": [
+    "dev-ops"
+   ]
+  },
+  "drugoe-frontend": {
+   "slug": "drugoe-frontend",
+   "name": "Другое (Frontend)",
+   "topics": [
+    "frontend"
+   ]
+  },
+  "drugoe-gamedev": {
+   "slug": "drugoe-gamedev",
+   "name": "Другое (Gamedev)",
+   "topics": [
+    "gamedev"
+   ]
+  },
+  "drugoe-graphic": {
+   "slug": "drugoe-graphic",
+   "name": "Другое (Graphic)",
+   "topics": [
+    "graphic"
+   ]
+  },
+  "drugoe-marketing": {
+   "slug": "drugoe-marketing",
+   "name": "Другое (Marketing)",
+   "topics": [
+    "marketing"
+   ]
+  },
+  "drugoe-qa": {
+   "slug": "drugoe-qa",
+   "name": "Другое (QA)",
+   "topics": [
+    "testirovanie-quality-assurance-qa"
+   ]
+  },
+  "drugoe-system-programming": {
+   "slug": "drugoe-system-programming",
+   "name": "Другое (System Programming)",
+   "topics": [
+    "systemprogramming"
+   ]
+  },
+  "drugoe-tools": {
+   "slug": "drugoe-tools",
+   "name": "Другое (Tools)",
+   "topics": [
+    "tools"
+   ]
+  },
+  "drugoe-ii-videouroki-kursy-tutorialy": {
+   "slug": "drugoe-ii-videouroki-kursy-tutorialy",
+   "name": "Другое (ИИ)",
+   "topics": [
+    "ai"
+   ]
+  },
+  "drugoe-razrabotka-mobilnyh-prilozheniy": {
+   "slug": "drugoe-razrabotka-mobilnyh-prilozheniy",
+   "name": "Другое (Разработка мобильных приложений)",
+   "topics": [
+    "mobile-development"
+   ]
+  },
+  "informacionnaya-bezopasnost": {
+   "slug": "informacionnaya-bezopasnost",
+   "name": "Информационная безопасность",
+   "topics": [
+    "security"
+   ]
+  },
+  "kompyuternoe-zrenie": {
+   "slug": "kompyuternoe-zrenie",
+   "name": "Компьютерное зрение",
+   "topics": [
+    "ai"
+   ]
+  },
+  "konferencii": {
+   "slug": "konferencii",
+   "name": "Конференции",
+   "topics": [
+    "career"
+   ]
+  },
+  "kriptovalyuty": {
+   "slug": "kriptovalyuty",
+   "name": "Криптовалюты",
+   "topics": [
+    "blockchain"
+   ]
+  },
+  "mashinnoe-obuchenie": {
+   "slug": "mashinnoe-obuchenie",
+   "name": "Машинное обучение",
+   "topics": [
+    "data",
+    "ai"
+   ]
+  },
+  "obrabotka-estestvennogo-yazyka": {
+   "slug": "obrabotka-estestvennogo-yazyka",
+   "name": "Обработка естественного языка",
+   "topics": [
+    "ai"
+   ]
+  },
+  "obrabotka-i-analiz-dannyh": {
+   "slug": "obrabotka-i-analiz-dannyh",
+   "name": "Обработка и анализ данных",
+   "topics": [
+    "data"
+   ]
+  },
+  "podgotovka-k-sobesedovaniyu": {
+   "slug": "podgotovka-k-sobesedovaniyu",
+   "name": "Подготовка к собеседованию",
+   "topics": [
+    "career"
+   ]
+  },
+  "sborki-gotovye-resheniya": {
+   "slug": "sborki-gotovye-resheniya",
+   "name": "Сборки, готовые решения",
+   "topics": [
+    "tools"
+   ]
+  },
+  "security-hacker": {
+   "slug": "security-hacker",
+   "name": "Этический взлом / Тестирование на проникновение",
+   "topics": [
+    "security"
+   ]
+  },
+  "yazyk-c-si": {
+   "slug": "yazyk-c-si",
+   "name": "Язык C (Си)",
+   "topics": [
+    "systemprogramming"
+   ]
+  }
+ }
+}

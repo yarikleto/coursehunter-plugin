@@ -1,0 +1,581 @@
+{
+ "groups": [
+  {
+   "id": "foundations",
+   "name": "Computer science foundations"
+  },
+  {
+   "id": "coding",
+   "name": "Programming and code design"
+  },
+  {
+   "id": "data",
+   "name": "Data and storage"
+  },
+  {
+   "id": "systems",
+   "name": "Systems and architecture"
+  },
+  {
+   "id": "infra",
+   "name": "Infrastructure and operations"
+  },
+  {
+   "id": "frontend",
+   "name": "Frontend"
+  },
+  {
+   "id": "backend",
+   "name": "Backend languages and platforms"
+  },
+  {
+   "id": "ai",
+   "name": "Artificial intelligence"
+  },
+  {
+   "id": "career",
+   "name": "Interviews and career development"
+  }
+ ],
+ "skills": [
+  {
+   "id": "cs-basics",
+   "group": "foundations",
+   "name": "Computer science fundamentals (operating systems, memory, processes, concurrency)",
+   "requires": [],
+   "title_re": "operating system|операционн\\w* систем|computer science|\\bcs50\\b|how computers work|как работает компьютер|memory management|управлени\\w* памят|concurrency|конкурентн|многопоточ|multithread|parallel programming|параллельн\\w* программ|computer architecture|архитектур\\w* компьютер|linux internals|системн\\w* программирован"
+  },
+  {
+   "id": "networking",
+   "group": "foundations",
+   "name": "Networking (TCP/IP, HTTP, DNS, TLS, WebSocket)",
+   "requires": [
+    "cs-basics"
+   ],
+   "title_re": "\\bnetwork(ing)?\\b(?! effect)|компьютерн\\w* сет|сетев\\w* (протокол|технолог|программирован|модел|стек)|\\btcp\\b|\\budp\\b|http/?[123]|протокол\\w* http|\\bdns\\b|\\btls\\b|websocket|вебсокет|\\bquic\\b|\\bcdn\\b|osi"
+  },
+  {
+   "id": "algorithms",
+   "group": "foundations",
+   "name": "Algorithms and data structures",
+   "requires": [],
+   "title_re": "algorithm|алгоритм|data structure|структур\\w* данных|big[- ]o|dynamic programming|динамическ\\w* программ|\\bgraph algorithms|recursion|рекурси|sorting|сортировк|binary search|бинарн\\w* поиск|hash table|хеш-таблиц"
+  },
+  {
+   "id": "coding-interview",
+   "group": "career",
+   "name": "Coding interviews (LeetCode and common problem patterns)",
+   "requires": [
+    "algorithms"
+   ],
+   "title_re": "coding interview|leetcode|grokking the coding|coding patterns|паттерн\\w* (решения )?задач|алгоритмическ\\w* (собеседован|интервью)|faang|maang|cracking the|blind ?75|neetcode|interview (prep|questions).*(algorithm|coding|data struct)|(algorithm|coding|data struct).*interview|кодинг[- ]интервью|live[- ]coding|лайв[- ]?кодинг"
+  },
+  {
+   "id": "oop-patterns",
+   "group": "coding",
+   "name": "Object-oriented programming, SOLID, design patterns, and clean code",
+   "requires": [],
+   "title_re": "design pattern|паттерн\\w* проектирован|шаблон\\w* проектирован|\\bsolid\\b|gang of four|\\bgof\\b|clean code|чист\\w* код|refactoring|рефакторинг|\\boop\\b|\\bооп\\b|object[- ]oriented|объектно[- ]ориентирован|code smells|функциональн\\w* программирован|functional programming"
+  },
+  {
+   "id": "testing",
+   "group": "coding",
+   "name": "Testing and test-driven development",
+   "requires": [
+    "oop-patterns"
+   ],
+   "categories": [
+    "cypress",
+    "playwright",
+    "selenium",
+    "webdriverio",
+    "appium",
+    "protractor",
+    "drugoe-qa"
+   ],
+   "title_re": "\\btdd\\b|test[- ]driven|unit[- ]test|юнит[- ]тест|модульн\\w* тест|integration test|интеграционн\\w* тест|e2e|end[- ]to[- ]end|\\btesting\\b|тестирован|\\bjest\\b|vitest|testing library|mocha|pytest|contract testing"
+  },
+  {
+   "id": "architecture",
+   "group": "systems",
+   "name": "Software architecture (Clean Architecture, hexagonal architecture, DDD, modularity)",
+   "requires": [
+    "oop-patterns"
+   ],
+   "title_re": "software architect|архитектур\\w* (по|программн|приложени)|архитектор|domain[- ]driven|\\bddd\\b|clean architecture|чист\\w* архитектур|hexagonal|гексагональн|onion architecture|\\bcqrs\\b|event sourcing|modular monolith|модульн\\w* монолит|architecture patterns|архитектурн\\w* паттерн|fundamentals of software architecture"
+  },
+  {
+   "id": "api-design",
+   "group": "systems",
+   "name": "API design (REST, gRPC, GraphQL, contracts)",
+   "requires": [
+    "networking"
+   ],
+   "categories": [
+    "graphql"
+   ],
+   "title_re": "rest(ful)? api|api design|проектировани\\w* api|дизайн api|\\bgrpc\\b|graphql|openapi|swagger|protobuf|protocol buffers|\\btrpc\\b|webhooks?"
+  },
+  {
+   "id": "databases",
+   "group": "data",
+   "name": "Databases and SQL",
+   "requires": [],
+   "categories": [
+    "sql",
+    "mongodb"
+   ],
+   "title_re": "\\bsql\\b|postgres|mysql|mariadb|sqlite|database|баз\\w* данных|\\bсубд\\b|mongodb|nosql|cassandra|clickhouse|dynamodb|индекс\\w* (в|для) |query optimi|оптимизаци\\w* запрос"
+  },
+  {
+   "id": "db-internals",
+   "group": "data",
+   "name": "Database internals (indexes, transactions, replication, sharding)",
+   "requires": [
+    "databases"
+   ],
+   "title_re": "database internals|внутренн\\w* устройств\\w* (бд|баз|postgres)|postgres\\w* (изнутри|internals)|изнутри|mvcc|b-?tree|lsm|storage engine|изоляци\\w* транзакц|isolation level|transaction|транзакци|replication|репликаци|sharding|шардирован|партиционирован|partitioning|designing data[- ]intensive|высоконагруженн\\w* приложени"
+  },
+  {
+   "id": "caching-messaging",
+   "group": "data",
+   "name": "Caching and messaging (Redis, Kafka, RabbitMQ, event-driven architecture)",
+   "requires": [
+    "databases"
+   ],
+   "categories": [
+    "redis"
+   ],
+   "title_re": "redis|kafka|rabbitmq|nats\\b|message (queue|broker)|брокер\\w* сообщени|очеред\\w* сообщени|event[- ]driven|событийно[- ]ориентирован|pub/?sub|caching|кэширован|кеширован|memcached|\\bsqs\\b|streaming platform|outbox|saga"
+  },
+  {
+   "id": "distributed",
+   "group": "systems",
+   "name": "Distributed systems (consensus, consistency, fault tolerance)",
+   "requires": [
+    "networking",
+    "db-internals"
+   ],
+   "title_re": "distributed system|распределённ|распределенн|consensus|консенсус|\\braft\\b|paxos|\\bcap\\b theorem|теорем\\w* cap|eventual consistency|согласованност|fault[- ]toleran|отказоустойчив|microservice|микросервис|resilien|idempoten|идемпотент"
+  },
+  {
+   "id": "system-design",
+   "group": "systems",
+   "name": "Scalable system design",
+   "requires": [
+    "distributed",
+    "caching-messaging",
+    "api-design"
+   ],
+   "title_re": "system design|systems design|проектировани\\w* (систем|высоконагруж|масштабируем)|системн\\w* дизайн|high[- ]?load|highload|высоконагруж|scalab|масштабируем|масштабирован|large[- ]scale|load balanc|балансировк|designing (data|large|scalable)"
+  },
+  {
+   "id": "sd-interview",
+   "group": "career",
+   "name": "System design interviews",
+   "requires": [
+    "system-design"
+   ],
+   "title_re": "system design interview|собеседовани\\w* (по )?(system design|системн\\w* дизайн|проектировани\\w* систем)|system design.*(interview|собеседован)|(interview|собеседован).*system design|grokking (the )?(modern |advanced )?system design|bytebytego|design interview|архитектурн\\w* (собеседован|секци)"
+  },
+  {
+   "id": "security",
+   "group": "systems",
+   "name": "Application security (authentication, OAuth/OIDC, OWASP)",
+   "requires": [
+    "networking"
+   ],
+   "categories": [
+    "informacionnaya-bezopasnost",
+    "security-hacker",
+    "spring-security"
+   ],
+   "title_re": "security|безопасност|oauth|openid|\\boidc\\b|\\bjwt\\b|\\bsso\\b|authenticat|аутентификац|authoriz|авторизац|owasp|\\bxss\\b|csrf|cryptograph|криптограф|pentest|пентест|hacking|хакинг|взлом"
+  },
+  {
+   "id": "containers",
+   "group": "infra",
+   "name": "Containers and orchestration (Docker, Kubernetes)",
+   "requires": [
+    "cs-basics"
+   ],
+   "categories": [
+    "docker",
+    "kubernetes"
+   ],
+   "title_re": "docker|kubernetes|\\bk8s\\b|\\bhelm\\b|container|контейнер|podman|openshift|istio|service mesh"
+  },
+  {
+   "id": "cloud",
+   "group": "infra",
+   "name": "Cloud computing (AWS, GCP, Azure, serverless)",
+   "requires": [
+    "networking"
+   ],
+   "categories": [
+    "aws",
+    "azure",
+    "google-cloud",
+    "firebase"
+   ],
+   "title_re": "\\baws\\b|amazon web services|azure|google cloud|\\bgcp\\b|serverless|бессерверн|lambda|cloudflare workers|облачн|cloud (architect|native|practitioner|engineer)"
+  },
+  {
+   "id": "ci-cd-iac",
+   "group": "infra",
+   "name": "CI/CD, Git, Infrastructure as Code",
+   "requires": [
+    "containers"
+   ],
+   "categories": [
+    "terraform",
+    "ansible",
+    "jenkins",
+    "gitlab",
+    "github",
+    "git",
+    "salt",
+    "drugoe-devops"
+   ],
+   "title_re": "ci/cd|\\bci\\b|continuous (integration|delivery|deployment)|github actions|gitlab ci|jenkins|terraform|pulumi|ansible|infrastructure as code|devops|gitops|argo ?cd"
+  },
+  {
+   "id": "observability",
+   "group": "infra",
+   "name": "Observability and SRE (logs, metrics, tracing, incident response)",
+   "requires": [
+    "containers"
+   ],
+   "categories": [
+    "grafana"
+   ],
+   "title_re": "observability|наблюдаемост|opentelemetry|prometheus|grafana|monitoring|мониторинг|logging|логировани|tracing|трассировк|\\bsre\\b|site reliability|incident|инцидент|on[- ]call|\\bslo\\b|elk|loki|datadog|chaos engineering"
+  },
+  {
+   "id": "linux-shell",
+   "group": "infra",
+   "name": "Linux, Bash, and the command line",
+   "requires": [],
+   "categories": [
+    "linux",
+    "komandnaya-stroka",
+    "grep",
+    "vim"
+   ],
+   "title_re": "\\blinux\\b|\\bbash\\b|shell scripting|командн\\w* строк|terminal|терминал|\\bunix\\b"
+  },
+  {
+   "id": "performance",
+   "group": "systems",
+   "name": "Performance and profiling",
+   "requires": [
+    "cs-basics"
+   ],
+   "title_re": "performance|производительност|profiling|профилировани|оптимизаци\\w* (производ|скорост)|web vitals|core web vitals|benchmark|бенчмарк|latency|задержк"
+  },
+  {
+   "id": "web-platform",
+   "group": "frontend",
+   "name": "Web platform (HTML, CSS, browsers, accessibility)",
+   "requires": [],
+   "categories": [
+    "html",
+    "css",
+    "chrome-devtools",
+    "progressive-web-app-pwa",
+    "webassembly",
+    "webgl",
+    "webrtc"
+   ],
+   "title_re": "\\bhtml\\b|\\bcss\\b|tailwind|accessibility|доступност|\\ba11y\\b|browser|браузер|\\bdom\\b|web components|веб-компонент|chrome devtools|web api"
+  },
+  {
+   "id": "javascript",
+   "group": "frontend",
+   "name": "Advanced JavaScript",
+   "requires": [
+    "web-platform"
+   ],
+   "categories": [
+    "javascript",
+    "rxjs"
+   ],
+   "title_re": "javascript|\\bjs\\b|ecmascript|es6|event loop|замыкани|closures|прототип\\w* (в )?js|async(hronous)? javascript|асинхронн\\w* javascript|you don't know js"
+  },
+  {
+   "id": "typescript",
+   "group": "frontend",
+   "name": "TypeScript",
+   "requires": [
+    "javascript"
+   ],
+   "categories": [
+    "typescript"
+   ],
+   "title_re": "typescript|\\bts\\b|total typescript|type[- ]level"
+  },
+  {
+   "id": "react",
+   "group": "frontend",
+   "name": "React ecosystem (Next.js and state management)",
+   "requires": [
+    "javascript"
+   ],
+   "categories": [
+    "reactjs",
+    "next-js",
+    "redux",
+    "gatsby"
+   ],
+   "title_re": "\\breact(?!\\s*native)|next\\.?js|redux|zustand|tanstack|react query|remix|server components"
+  },
+  {
+   "id": "frontend-other",
+   "group": "frontend",
+   "name": "Other frontend frameworks (Vue, Angular, Svelte)",
+   "requires": [
+    "javascript"
+   ],
+   "categories": [
+    "vue",
+    "nuxt",
+    "angular",
+    "angularjs",
+    "svelte",
+    "ember",
+    "backbone-js",
+    "elm",
+    "jquery",
+    "barba-js",
+    "single-spa",
+    "three-js",
+    "d3-js"
+   ]
+  },
+  {
+   "id": "frontend-arch",
+   "group": "frontend",
+   "name": "Frontend architecture (microfrontends, monorepos, build tooling)",
+   "requires": [
+    "react",
+    "typescript"
+   ],
+   "categories": [
+    "webpack",
+    "vite",
+    "babel",
+    "single-spa",
+    "npm",
+    "yarn",
+    "drugoe-frontend"
+   ],
+   "title_re": "micro[- ]?frontend|микрофронтенд|module federation|monorepo|монорепозитор|design system|дизайн[- ]систем|frontend architect|фронтенд[- ]архитект|архитектур\\w* фронтенд|frontend system design|webpack|\\bvite\\b|bundler|сборщик|state management|управлени\\w* состоянием"
+  },
+  {
+   "id": "frontend-interview",
+   "group": "career",
+   "name": "Frontend interviews (JavaScript, React, frontend system design)",
+   "requires": [
+    "javascript",
+    "react"
+   ],
+   "title_re": "(frontend|front-end|фронтенд|javascript|react|js).*(interview|собеседован)|(interview|собеседован).*(frontend|front-end|фронтенд|javascript|react|js)|frontend system design"
+  },
+  {
+   "id": "nodejs",
+   "group": "backend",
+   "name": "Node.js and server-side JavaScript and TypeScript",
+   "requires": [
+    "javascript"
+   ],
+   "categories": [
+    "nodejs",
+    "nestjs",
+    "deno",
+    "socket-io"
+   ],
+   "title_re": "node\\.?js|nestjs|express\\.?js|fastify|\\bdeno\\b|\\bbun\\b|hono\\b"
+  },
+  {
+   "id": "golang",
+   "group": "backend",
+   "name": "Go",
+   "requires": [
+    "cs-basics"
+   ],
+   "categories": [
+    "google-go"
+   ],
+   "title_re": "golang|\\bgo\\b(?!ogle)|\\bна go\\b"
+  },
+  {
+   "id": "python",
+   "group": "backend",
+   "name": "Python",
+   "requires": [],
+   "categories": [
+    "python",
+    "django"
+   ],
+   "title_re": "python|django|fastapi|flask"
+  },
+  {
+   "id": "jvm",
+   "group": "backend",
+   "name": "Java / Kotlin / Scala / Spring",
+   "requires": [],
+   "categories": [
+    "java",
+    "scala",
+    "spring",
+    "spring-boot",
+    "spring-cloud",
+    "spring-data",
+    "spring-hateoas",
+    "spring-integration",
+    "spring-mvc",
+    "hibernate-orm",
+    "apache-maven"
+   ],
+   "title_re": "\\bjava\\b|kotlin|scala|spring boot|\\bjvm\\b"
+  },
+  {
+   "id": "systems-langs",
+   "group": "backend",
+   "name": "Rust, C, C++",
+   "requires": [
+    "cs-basics"
+   ],
+   "categories": [
+    "rust",
+    "c",
+    "yazyk-c-si",
+    "drugoe-system-programming"
+   ],
+   "title_re": "\\brust\\b|\\bc\\+\\+|язык\\w* c\\b|\\bc programming"
+  },
+  {
+   "id": "backend-other",
+   "group": "backend",
+   "name": "Other backend platforms (PHP, Ruby, C#, Elixir)",
+   "requires": [],
+   "categories": [
+    "php",
+    "laravel",
+    "symfony",
+    "yii",
+    "silex",
+    "slim",
+    "ruby",
+    "ror",
+    "c-sharp-c",
+    "elixir",
+    "phoenix",
+    "drugoe-backend"
+   ]
+  },
+  {
+   "id": "mobile",
+   "group": "backend",
+   "name": "Mobile development",
+   "requires": [],
+   "categories": [
+    "react-native",
+    "swift",
+    "dart-i-flutter",
+    "ionic",
+    "nativescript",
+    "xamarin",
+    "core-data",
+    "drugoe-razrabotka-mobilnyh-prilozheniy"
+   ]
+  },
+  {
+   "id": "ml",
+   "group": "ai",
+   "name": "Machine learning and data",
+   "requires": [
+    "algorithms"
+   ],
+   "categories": [
+    "mashinnoe-obuchenie",
+    "glubokoe-obuchenie",
+    "obrabotka-estestvennogo-yazyka",
+    "kompyuternoe-zrenie",
+    "obrabotka-i-analiz-dannyh",
+    "opencv",
+    "power-bi"
+   ],
+   "title_re": "machine learning|машинн\\w* обучени|deep learning|глубок\\w* обучени|neural network|нейросет|нейронн\\w* сет|pytorch|tensorflow|data scien|анализ\\w* данных|pandas"
+  },
+  {
+   "id": "llm-engineering",
+   "group": "ai",
+   "name": "LLM engineering (APIs, RAG, agents, evaluation, MCP)",
+   "requires": [
+    "api-design"
+   ],
+   "categories": [
+    "ai-engineering",
+    "llm",
+    "rag",
+    "ai-agents",
+    "mcp",
+    "local-llm",
+    "chatgpt",
+    "drugoe-ii-videouroki-kursy-tutorialy"
+   ],
+   "title_re": "\\bllm|\\brag\\b|retrieval[- ]augmented|ai[- ]agent|ии[- ]агент|агентн|\\bagents?\\b|\\bmcp\\b|model context protocol|prompt engineering|промпт|evals?\\b|langchain|langgraph|vector (db|database|search)|векторн|embedding|эмбеддинг|fine[- ]tun|файнтюн|openai api|claude api|ai engineer|ии[- ]инженер|ai-инженер"
+  },
+  {
+   "id": "ai-system-design",
+   "group": "career",
+   "name": "AI and ML system design interviews",
+   "requires": [
+    "llm-engineering",
+    "system-design"
+   ],
+   "title_re": "(ml|machine learning|ai|ии|llm|genai|generative ai).*(system design|проектировани\\w* систем)|(system design|проектировани\\w* (ии|ml|ai)).*(ml|ai|ии|llm)|проектировани\\w* (ии|ml|ai)[- ]систем"
+  },
+  {
+   "id": "ai-coding",
+   "group": "ai",
+   "name": "AI-assisted coding (Claude Code, Cursor, coding agents)",
+   "requires": [],
+   "categories": [
+    "ai-coding",
+    "claude-code",
+    "cursor",
+    "vibe-coding"
+   ],
+   "title_re": "claude code|cursor|copilot|vibe[- ]?coding|вайб[- ]?кодинг|ai[- ]coding|ai-assisted|агентн\\w* разработк|codex"
+  },
+  {
+   "id": "interview-general",
+   "group": "career",
+   "name": "General interview preparation",
+   "requires": [],
+   "categories": [
+    "podgotovka-k-sobesedovaniyu"
+   ],
+   "title_re": "interview|собеседован|интервью"
+  },
+  {
+   "id": "behavioral",
+   "group": "career",
+   "name": "Behavioral interviews, communication, leadership, and offer negotiation",
+   "requires": [],
+   "title_re": "behavio(u)?ral|поведенческ|soft[- ]skill|софт[- ]скилл|leadership|лидерств|staff engineer|principal engineer|tech lead|техлид|тимлид|team ?lead|engineering manag|менеджер\\w* разработ|negotiat|переговор|salary|зарплат|оффер|career|карьер|резюме|resume|communication|коммуникац|storytelling|star method"
+  },
+  {
+   "id": "english",
+   "group": "career",
+   "name": "English for technology professionals",
+   "requires": [],
+   "categories": [
+    "english-language"
+   ],
+   "title_re": "english|английск"
+  }
+ ]
+}

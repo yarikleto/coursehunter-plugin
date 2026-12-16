@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    (function () {
+      var mode = 'system';
+      try { mode = localStorage.getItem('study-theme') || 'system'; } catch (e) {}
+      var dark = mode === 'dark' || (mode !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.documentElement.dataset.themeMode = mode;
+    })();
+  </script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#/"><b id="brand-title">Study</b><small id="brand-sub"></small></a>
+      <div class="seg" role="radiogroup" aria-label="Theme">
+        <button data-theme-mode="system" role="radio" title="Follow the system">Auto</button>
+        <button data-theme-mode="light" role="radio" title="Light (t)">Light</button>
+        <button data-theme-mode="dark" role="radio" title="Dark (t)">Dark</button>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="sidebar-foot"><span id="save-status" class="save-status">…</span></div>
+    </aside>
+    <header class="topbar">
+      <button class="icon-btn" id="menu-toggle" aria-label="Menu">☰</button>
+      <a href="#/" class="topbar-title" id="topbar-title">Study</a>
+      <a href="#/review" class="due" id="topbar-due"></a>
+      <button class="icon-btn" id="theme-toggle-mobile" title="Toggle theme" aria-label="Toggle theme">◐</button>
+    </header>
+    <main class="main" id="app" tabindex="-1">
+      <div class="loading">Loading…</div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

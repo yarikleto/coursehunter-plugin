@@ -1,0 +1,1069 @@
+{
+ "langs": {
+  "javascript": [
+   "JavaScript",
+   "javascript|ecmascript|\\bes20\\d\\d\\b|\\bes6\\b|vanilla js",
+   [
+    "javascript"
+   ]
+  ],
+  "typescript": [
+   "TypeScript",
+   "typescript",
+   [
+    "typescript"
+   ]
+  ],
+  "python": [
+   "Python",
+   "python",
+   [
+    "python"
+   ]
+  ],
+  "go": [
+   "Go",
+   "golang|горутин|goroutine|\\bна go\\b|\\bin go\\b|\\bgo (language|programming|developer|разработ\\w*|lang|для|1\\.\\d+)|\\bgo:",
+   [
+    "google-go"
+   ]
+  ],
+  "java": [
+   "Java",
+   "\\bjava\\b(?!script)",
+   [
+    "java"
+   ]
+  ],
+  "kotlin": [
+   "Kotlin",
+   "kotlin",
+   []
+  ],
+  "scala": [
+   "Scala",
+   "\\bscala\\b",
+   [
+    "scala"
+   ]
+  ],
+  "csharp": [
+   "C#",
+   "c#|c sharp|\\.net\\b|asp\\.net|dotnet",
+   [
+    "c-sharp-c"
+   ]
+  ],
+  "cpp": [
+   "C++",
+   "c\\+\\+",
+   [
+    "c"
+   ]
+  ],
+  "c": [
+   "C",
+   "\\bязык\\w* c\\b|\\bязык\\w* си\\b|\\bc programming|\\bc language|\\bthe c\\b",
+   [
+    "yazyk-c-si"
+   ]
+  ],
+  "rust": [
+   "Rust",
+   "\\brust\\b",
+   [
+    "rust"
+   ]
+  ],
+  "php": [
+   "PHP",
+   "\\bphp\\b",
+   [
+    "php"
+   ]
+  ],
+  "ruby": [
+   "Ruby",
+   "\\bruby\\b",
+   [
+    "ruby"
+   ]
+  ],
+  "elixir": [
+   "Elixir",
+   "elixir",
+   [
+    "elixir"
+   ]
+  ],
+  "swift": [
+   "Swift",
+   "\\bswift\\b|swiftui",
+   [
+    "swift"
+   ]
+  ],
+  "dart": [
+   "Dart",
+   "\\bdart\\b",
+   [
+    "dart-i-flutter"
+   ]
+  ],
+  "sql": [
+   "SQL",
+   "\\bsql\\b",
+   [
+    "sql"
+   ]
+  ],
+  "bash": [
+   "Bash/Shell",
+   "\\bbash\\b|shell script|командн\\w* строк|\\bzsh\\b",
+   [
+    "komandnaya-stroka"
+   ]
+  ],
+  "wasm": [
+   "WebAssembly",
+   "webassembly|\\bwasm\\b",
+   [
+    "webassembly"
+   ]
+  ],
+  "haskell": [
+   "Haskell",
+   "haskell",
+   []
+  ],
+  "clojure": [
+   "Clojure",
+   "clojure",
+   []
+  ],
+  "zig": [
+   "Zig",
+   "\\bzig\\b",
+   []
+  ],
+  "solidity": [
+   "Solidity",
+   "solidity",
+   []
+  ]
+ },
+ "frontend": {
+  "react": [
+   "React",
+   "\\breact(?!\\s*native)(\\.?js)?\\b|react hooks|хуки react",
+   [
+    "reactjs"
+   ]
+  ],
+  "nextjs": [
+   "Next.js",
+   "next\\.?js",
+   [
+    "next-js"
+   ]
+  ],
+  "redux": [
+   "Redux",
+   "redux",
+   [
+    "redux"
+   ]
+  ],
+  "react-query": [
+   "TanStack/React Query",
+   "tanstack|react query",
+   []
+  ],
+  "zustand": [
+   "Zustand",
+   "zustand",
+   []
+  ],
+  "remix": [
+   "Remix / React Router",
+   "\\bremix\\b|react router",
+   []
+  ],
+  "vue": [
+   "Vue",
+   "\\bvue(\\.?js)?\\b|pinia|vuex",
+   [
+    "vue"
+   ]
+  ],
+  "nuxt": [
+   "Nuxt",
+   "\\bnuxt",
+   [
+    "nuxt"
+   ]
+  ],
+  "angular": [
+   "Angular",
+   "angular",
+   [
+    "angular",
+    "angularjs"
+   ]
+  ],
+  "svelte": [
+   "Svelte",
+   "svelte",
+   [
+    "svelte"
+   ]
+  ],
+  "astro": [
+   "Astro",
+   "\\bastro\\b",
+   []
+  ],
+  "html": [
+   "HTML",
+   "\\bhtml5?\\b",
+   [
+    "html"
+   ]
+  ],
+  "css": [
+   "CSS",
+   "\\bcss3?\\b|flexbox|css grid",
+   [
+    "css"
+   ]
+  ],
+  "tailwind": [
+   "Tailwind CSS",
+   "tailwind",
+   []
+  ],
+  "sass": [
+   "Sass/SCSS",
+   "\\bsass\\b|\\bscss\\b",
+   []
+  ],
+  "a11y": [
+   "Accessibility",
+   "accessibility|доступност\\w* (веб|интерфейс|сайт)|\\ba11y\\b|wcag",
+   []
+  ],
+  "webpack": [
+   "Webpack",
+   "webpack",
+   [
+    "webpack"
+   ]
+  ],
+  "vite": [
+   "Vite",
+   "\\bvite\\b",
+   [
+    "vite"
+   ]
+  ],
+  "rxjs": [
+   "RxJS",
+   "rxjs",
+   [
+    "rxjs"
+   ]
+  ],
+  "threejs": [
+   "Three.js",
+   "three\\.?js|react three fiber",
+   [
+    "three-js"
+   ]
+  ],
+  "webgl": [
+   "WebGL/WebGPU",
+   "webgl|webgpu|\\bglsl\\b|шейдер|shader",
+   [
+    "webgl",
+    "opengl-shading-language-glsl"
+   ]
+  ],
+  "d3": [
+   "D3.js",
+   "\\bd3(\\.js)?\\b",
+   [
+    "d3-js"
+   ]
+  ],
+  "pwa": [
+   "PWA / Service Workers",
+   "\\bpwa\\b|progressive web app|service worker",
+   [
+    "progressive-web-app-pwa"
+   ]
+  ],
+  "webrtc": [
+   "WebRTC",
+   "webrtc",
+   [
+    "webrtc"
+   ]
+  ],
+  "storybook": [
+   "Storybook",
+   "storybook",
+   []
+  ],
+  "microfrontends": [
+   "Micro-frontends",
+   "micro[- ]?frontend|микрофронтенд|module federation",
+   [
+    "single-spa"
+   ]
+  ],
+  "electron": [
+   "Electron",
+   "electron",
+   [
+    "electron"
+   ]
+  ],
+  "react-native": [
+   "React Native",
+   "react native|\\bexpo\\b",
+   [
+    "react-native"
+   ]
+  ],
+  "flutter": [
+   "Flutter",
+   "flutter",
+   [
+    "dart-i-flutter"
+   ]
+  ],
+  "solidjs": [
+   "SolidJS",
+   "solid\\.?js|solidjs",
+   []
+  ]
+ },
+ "backend": {
+  "nodejs": [
+   "Node.js",
+   "node\\.?js|\\bnode\\b",
+   [
+    "nodejs"
+   ]
+  ],
+  "nestjs": [
+   "NestJS",
+   "nestjs|nest\\.js",
+   [
+    "nestjs"
+   ]
+  ],
+  "express": [
+   "Express",
+   "express\\.?js|\\bexpress\\b",
+   []
+  ],
+  "fastify": [
+   "Fastify",
+   "fastify",
+   []
+  ],
+  "deno": [
+   "Deno",
+   "\\bdeno\\b",
+   [
+    "deno"
+   ]
+  ],
+  "bun": [
+   "Bun",
+   "\\bbun\\b",
+   []
+  ],
+  "django": [
+   "Django",
+   "django",
+   [
+    "django"
+   ]
+  ],
+  "fastapi": [
+   "FastAPI",
+   "fastapi",
+   []
+  ],
+  "flask": [
+   "Flask",
+   "\\bflask\\b",
+   []
+  ],
+  "spring": [
+   "Spring / Spring Boot",
+   "\\bspring\\b",
+   [
+    "spring",
+    "spring-boot",
+    "spring-cloud",
+    "spring-data",
+    "spring-mvc",
+    "spring-security",
+    "spring-integration",
+    "spring-hateoas"
+   ]
+  ],
+  "laravel": [
+   "Laravel",
+   "laravel",
+   [
+    "laravel"
+   ]
+  ],
+  "symfony": [
+   "Symfony",
+   "symfony",
+   [
+    "symfony"
+   ]
+  ],
+  "rails": [
+   "Ruby on Rails",
+   "rails",
+   [
+    "ror"
+   ]
+  ],
+  "phoenix": [
+   "Phoenix",
+   "phoenix",
+   [
+    "phoenix"
+   ]
+  ],
+  "graphql": [
+   "GraphQL",
+   "graphql|apollo",
+   [
+    "graphql"
+   ]
+  ],
+  "grpc": [
+   "gRPC / Protobuf",
+   "\\bgrpc\\b|protobuf|protocol buffers",
+   []
+  ],
+  "rest": [
+   "REST API",
+   "\\brest(ful)?\\b( api)?|openapi|swagger",
+   []
+  ],
+  "trpc": [
+   "tRPC",
+   "\\btrpc\\b",
+   []
+  ],
+  "websocket": [
+   "WebSocket",
+   "websocket|socket\\.io|вебсокет",
+   [
+    "socket-io"
+   ]
+  ],
+  "prisma": [
+   "Prisma",
+   "prisma",
+   []
+  ],
+  "drizzle": [
+   "Drizzle",
+   "drizzle",
+   []
+  ],
+  "orm": [
+   "ORM (Hibernate, TypeORM, SQLAlchemy…)",
+   "\\borm\\b|hibernate|typeorm|sqlalchemy|sequelize|entity framework",
+   [
+    "hibernate-orm"
+   ]
+  ],
+  "oauth": [
+   "OAuth / OIDC / SSO",
+   "oauth|openid|\\boidc\\b|\\bsso\\b|single sign",
+   []
+  ],
+  "jwt": [
+   "JWT",
+   "\\bjwt\\b",
+   []
+  ],
+  "stripe": [
+   "Stripe and payments",
+   "stripe|платёж|платеж|payments?\\b",
+   []
+  ]
+ },
+ "data": {
+  "postgresql": [
+   "PostgreSQL",
+   "postgres",
+   []
+  ],
+  "mysql": [
+   "MySQL/MariaDB",
+   "mysql|mariadb",
+   []
+  ],
+  "sqlite": [
+   "SQLite",
+   "sqlite",
+   []
+  ],
+  "mongodb": [
+   "MongoDB",
+   "mongo",
+   [
+    "mongodb"
+   ]
+  ],
+  "redis": [
+   "Redis",
+   "redis",
+   [
+    "redis"
+   ]
+  ],
+  "elasticsearch": [
+   "Elasticsearch/OpenSearch",
+   "elasticsearch|opensearch|\\belk\\b",
+   [
+    "elasticsearch"
+   ]
+  ],
+  "clickhouse": [
+   "ClickHouse",
+   "clickhouse",
+   []
+  ],
+  "cassandra": [
+   "Cassandra/ScyllaDB",
+   "cassandra|scylla",
+   []
+  ],
+  "dynamodb": [
+   "DynamoDB",
+   "dynamodb",
+   []
+  ],
+  "supabase": [
+   "Supabase",
+   "supabase",
+   []
+  ],
+  "firebase": [
+   "Firebase",
+   "firebase",
+   [
+    "firebase"
+   ]
+  ],
+  "kafka": [
+   "Apache Kafka",
+   "kafka",
+   []
+  ],
+  "rabbitmq": [
+   "RabbitMQ",
+   "rabbitmq|rabbit mq",
+   []
+  ],
+  "nats": [
+   "NATS",
+   "\\bnats\\b",
+   []
+  ],
+  "spark": [
+   "Apache Spark",
+   "\\bspark\\b|pyspark",
+   []
+  ],
+  "airflow": [
+   "Airflow",
+   "airflow",
+   []
+  ],
+  "dbt": [
+   "dbt",
+   "\\bdbt\\b",
+   []
+  ],
+  "pandas": [
+   "Pandas/NumPy",
+   "pandas|numpy",
+   []
+  ],
+  "vector-db": [
+   "Vector databases (pgvector, Pinecone, Qdrant)",
+   "vector (db|database|store|search)|векторн\\w* (баз|поиск|хранилищ)|pgvector|pinecone|qdrant|weaviate|chroma|milvus",
+   []
+  ],
+  "power-bi": [
+   "Power BI",
+   "power bi",
+   [
+    "power-bi"
+   ]
+  ]
+ },
+ "devops": {
+  "docker": [
+   "Docker",
+   "docker|dockerfile",
+   [
+    "docker"
+   ]
+  ],
+  "kubernetes": [
+   "Kubernetes",
+   "kubernetes|\\bk8s\\b|kubectl",
+   [
+    "kubernetes"
+   ]
+  ],
+  "helm": [
+   "Helm",
+   "\\bhelm\\b",
+   []
+  ],
+  "terraform": [
+   "Terraform/OpenTofu",
+   "terraform|opentofu",
+   [
+    "terraform"
+   ]
+  ],
+  "ansible": [
+   "Ansible",
+   "ansible",
+   [
+    "ansible"
+   ]
+  ],
+  "pulumi": [
+   "Pulumi",
+   "pulumi",
+   []
+  ],
+  "aws": [
+   "AWS",
+   "\\baws\\b|amazon web services|\\bec2\\b|\\bs3\\b|lambda",
+   [
+    "aws"
+   ]
+  ],
+  "gcp": [
+   "Google Cloud",
+   "google cloud|\\bgcp\\b|bigquery",
+   [
+    "google-cloud"
+   ]
+  ],
+  "azure": [
+   "Azure",
+   "azure",
+   [
+    "azure"
+   ]
+  ],
+  "cloudflare": [
+   "Cloudflare",
+   "cloudflare",
+   []
+  ],
+  "vercel": [
+   "Vercel/Netlify",
+   "vercel|netlify",
+   []
+  ],
+  "linux": [
+   "Linux",
+   "\\blinux\\b|ubuntu|debian",
+   [
+    "linux"
+   ]
+  ],
+  "nginx": [
+   "Nginx",
+   "nginx",
+   [
+    "nginx"
+   ]
+  ],
+  "git": [
+   "Git",
+   "\\bgit\\b",
+   [
+    "git"
+   ]
+  ],
+  "github-actions": [
+   "GitHub Actions",
+   "github actions",
+   []
+  ],
+  "gitlab-ci": [
+   "GitLab CI",
+   "gitlab",
+   [
+    "gitlab"
+   ]
+  ],
+  "jenkins": [
+   "Jenkins",
+   "jenkins",
+   [
+    "jenkins"
+   ]
+  ],
+  "argocd": [
+   "Argo CD / GitOps",
+   "argo ?cd|gitops|flux ?cd",
+   []
+  ],
+  "prometheus": [
+   "Prometheus",
+   "prometheus",
+   []
+  ],
+  "grafana": [
+   "Grafana",
+   "grafana",
+   [
+    "grafana"
+   ]
+  ],
+  "opentelemetry": [
+   "OpenTelemetry",
+   "opentelemetry|\\botel\\b",
+   []
+  ],
+  "istio": [
+   "Service Mesh (Istio, Linkerd)",
+   "istio|linkerd|service mesh",
+   []
+  ],
+  "serverless": [
+   "Serverless",
+   "serverless|бессерверн",
+   []
+  ]
+ },
+ "testing": {
+  "jest": [
+   "Jest",
+   "\\bjest\\b",
+   []
+  ],
+  "vitest": [
+   "Vitest",
+   "vitest",
+   []
+  ],
+  "testing-library": [
+   "Testing Library",
+   "testing library",
+   []
+  ],
+  "cypress": [
+   "Cypress",
+   "cypress",
+   [
+    "cypress"
+   ]
+  ],
+  "playwright": [
+   "Playwright",
+   "playwright",
+   [
+    "playwright"
+   ]
+  ],
+  "selenium": [
+   "Selenium/WebdriverIO",
+   "selenium|webdriver",
+   [
+    "selenium",
+    "webdriverio"
+   ]
+  ],
+  "pytest": [
+   "pytest",
+   "pytest",
+   []
+  ],
+  "postman": [
+   "Postman",
+   "postman",
+   [
+    "postman"
+   ]
+  ],
+  "k6": [
+   "Load testing (k6, JMeter)",
+   "\\bk6\\b|jmeter|gatling|locust|load test|нагрузочн\\w* тест",
+   []
+  ]
+ },
+ "ai": {
+  "llm": [
+   "LLM",
+   "\\bllms?\\b|large language model|больш\\w* языков\\w* модел|языков\\w* модел",
+   [
+    "llm"
+   ]
+  ],
+  "rag": [
+   "RAG",
+   "\\brag\\b|retrieval[- ]augmented",
+   [
+    "rag"
+   ]
+  ],
+  "ai-agents": [
+   "AI agents",
+   "ai[- ]agent|ии[- ]агент|\\bagentic|агентн|multi[- ]agent|мультиагент",
+   [
+    "ai-agents"
+   ]
+  ],
+  "mcp": [
+   "MCP",
+   "\\bmcp\\b|model context protocol",
+   [
+    "mcp"
+   ]
+  ],
+  "langchain": [
+   "LangChain/LangGraph",
+   "langchain|langgraph",
+   []
+  ],
+  "llamaindex": [
+   "LlamaIndex",
+   "llamaindex|llama index",
+   []
+  ],
+  "openai-api": [
+   "OpenAI API",
+   "openai|chatgpt api|gpt-?4|gpt-?5",
+   [
+    "chatgpt"
+   ]
+  ],
+  "claude": [
+   "Claude / Anthropic API",
+   "\\bclaude\\b|anthropic",
+   []
+  ],
+  "claude-code": [
+   "Claude Code",
+   "claude code",
+   [
+    "claude-code"
+   ]
+  ],
+  "cursor": [
+   "Cursor",
+   "\\bcursor\\b",
+   [
+    "cursor"
+   ]
+  ],
+  "copilot": [
+   "GitHub Copilot",
+   "copilot",
+   []
+  ],
+  "prompt-engineering": [
+   "Prompt engineering",
+   "prompt|промпт",
+   []
+  ],
+  "evals": [
+   "LLM evals",
+   "\\bevals?\\b|evaluation of llm|оценк\\w* (llm|моделей|качества ии)",
+   []
+  ],
+  "fine-tuning": [
+   "Fine-tuning",
+   "fine[- ]tun|файн[- ]?тюн|дообучени|\\blora\\b",
+   []
+  ],
+  "ollama": [
+   "Local language models (Ollama)",
+   "ollama|lm studio|llama\\.cpp|vllm|локальн\\w* (llm|модел)",
+   [
+    "local-llm"
+   ]
+  ],
+  "pytorch": [
+   "PyTorch",
+   "pytorch|torch",
+   []
+  ],
+  "tensorflow": [
+   "TensorFlow/Keras",
+   "tensorflow|keras",
+   []
+  ],
+  "huggingface": [
+   "Hugging Face / Transformers",
+   "hugging ?face|transformers",
+   []
+  ],
+  "computer-vision": [
+   "Computer Vision",
+   "computer vision|компьютерн\\w* зрени|opencv|yolo",
+   [
+    "kompyuternoe-zrenie",
+    "opencv"
+   ]
+  ],
+  "nlp": [
+   "NLP",
+   "\\bnlp\\b|natural language processing|обработк\\w* естественн",
+   [
+    "obrabotka-estestvennogo-yazyka"
+   ]
+  ],
+  "ml": [
+   "Machine Learning",
+   "machine learning|машинн\\w* обучени|scikit|sklearn",
+   [
+    "mashinnoe-obuchenie"
+   ]
+  ],
+  "deep-learning": [
+   "Deep Learning",
+   "deep learning|глубок\\w* обучени|neural network|нейронн\\w* сет",
+   [
+    "glubokoe-obuchenie"
+   ]
+  ]
+ },
+ "concepts": {
+  "system-design": [
+   "System Design",
+   "system design|systems design|системн\\w* дизайн|проектировани\\w* систем",
+   []
+  ],
+  "microservices": [
+   "Microservices",
+   "microservice|микросервис",
+   []
+  ],
+  "event-driven": [
+   "Event-driven / CQRS / Event Sourcing",
+   "event[- ]driven|событийно|\\bcqrs\\b|event sourcing|\\bsaga\\b|outbox",
+   []
+  ],
+  "ddd": [
+   "DDD",
+   "domain[- ]driven|\\bddd\\b",
+   []
+  ],
+  "clean-architecture": [
+   "Clean / Hexagonal Architecture",
+   "clean architecture|чист\\w* архитектур|hexagonal|гексагон|ports and adapters",
+   []
+  ],
+  "design-patterns": [
+   "Design patterns",
+   "design patterns?|паттерн\\w* проектирован|шаблон\\w* проектирован|\\bgof\\b",
+   []
+  ],
+  "tdd": [
+   "TDD",
+   "\\btdd\\b|test[- ]driven",
+   []
+  ],
+  "algorithms": [
+   "Algorithms and data structures",
+   "algorithm|алгоритм|data structure|структур\\w* данных|leetcode",
+   []
+  ],
+  "distributed-systems": [
+   "Distributed systems",
+   "distributed system|распредел[её]нн\\w* систем|consensus|\\braft\\b|paxos",
+   []
+  ],
+  "concurrency": [
+   "Concurrency and multithreading",
+   "concurren|конкурентн|многопоточ|multithread|async/await|параллелизм",
+   []
+  ],
+  "caching": [
+   "Caching",
+   "caching|кэширов|кеширов|\\bcache\\b|\\bкэш",
+   []
+  ],
+  "observability": [
+   "Observability and monitoring",
+   "observability|наблюдаемост|monitoring|мониторинг|logging|логирован|tracing|трассировк",
+   []
+  ],
+  "security": [
+   "Application security",
+   "security|безопасност|owasp|\\bxss\\b|csrf|уязвимост|vulnerab",
+   [
+    "informacionnaya-bezopasnost",
+    "security-hacker"
+   ]
+  ],
+  "performance": [
+   "Performance",
+   "performance|производительност|profiling|профилирован|web vitals",
+   []
+  ],
+  "networking": [
+   "Networking and HTTP",
+   "\\btcp\\b|http/?[123]|\\bdns\\b|\\btls\\b|networking|компьютерн\\w* сет",
+   []
+  ],
+  "functional-programming": [
+   "Functional programming",
+   "functional programming|функциональн\\w* программ",
+   []
+  ],
+  "monorepo": [
+   "Monorepos (Nx, Turborepo)",
+   "monorepo|монорепо|\\bnx\\b|turborepo",
+   []
+  ],
+  "design-systems": [
+   "Design systems",
+   "design system|дизайн[- ]систем",
+   []
+  ],
+  "interview": [
+   "Interview preparation",
+   "interview|собеседован",
+   [
+    "podgotovka-k-sobesedovaniyu"
+   ]
+  ],
+  "leadership": [
+   "Leadership and management",
+   "leadership|лидерств|tech lead|team ?lead|тимлид|техлид|engineering manag|staff engineer|менеджмент",
+   []
+  ],
+  "solid-clean-code": [
+   "SOLID and clean code",
+   "\\bsolid\\b|clean code|чист\\w* код",
+   []
+  ]
+ }
+}

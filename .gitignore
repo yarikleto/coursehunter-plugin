@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.tmp
+*.sqlite*
+.DS_Store
+.coursehunter/
+study-plans/
+state/
+graph.json

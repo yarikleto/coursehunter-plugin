@@ -1,0 +1,14 @@
+{
+  "name": "coursehunter-tools",
+  "owner": {
+    "name": "CourseHunter Tools contributors"
+  },
+  "plugins": [
+    {
+      "name": "coursehunter",
+      "source": "./plugins/coursehunter",
+      "description": "Find CourseHunter courses for a goal, build a learning path and turn it into a local study app."
+    }
+  ],
+  "description": "Goal-based course selection and a personal study app"
+}

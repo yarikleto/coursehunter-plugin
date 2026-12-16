@@ -1,0 +1,59 @@
+{
+  "topic": "joins",
+  "title": "Joining tables",
+  "lang": "en",
+  "questions": [
+    {
+      "id": "joins-001",
+      "type": "mcq",
+      "level": "beginner",
+      "difficulty": 1,
+      "freq": 3,
+      "q": "Customers 1, 2, 3 have 2, 1, 0 orders respectively. Without grouping, how many rows do INNER JOIN and LEFT JOIN return, with customers on the left?",
+      "options": [
+        "2 and 3",
+        "3 and 4",
+        "3 and 3",
+        "4 and 4"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Two orders for customer 1 yield two rows, and customer 2 adds one. Only the left join adds a row with NULL order fields for customer 3. Counting distinct customers misses the repeated match."
+    },
+    {
+      "id": "joins-002",
+      "type": "mcq",
+      "level": "beginner",
+      "difficulty": 2,
+      "freq": 2,
+      "q": "Why does COUNT(*) produce 1 for a customer without orders after a left join grouped by customer ID?",
+      "options": [
+        "The join retains a row with NULL order fields.",
+        "SQL creates an order with the ID zero.",
+        "Grouping discards any customer without orders."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "COUNT(*) counts the retained row. COUNT(orders.id) counts only non-NULL IDs. No order is created and the left join keeps unmatched customers."
+    },
+    {
+      "id": "joins-003",
+      "type": "open",
+      "level": "beginner",
+      "difficulty": 2,
+      "freq": 3,
+      "q": "A league needs every team and its number of active players. Use teams(id) and players(id, team_id, active), with active = 1 for active players. Include teams with only inactive players. Explain where the filter goes.",
+      "modelAnswer": "```sql\nSELECT t.id, COUNT(p.id)\nFROM teams t\nLEFT JOIN players p ON p.team_id = t.id AND p.active = 1\nGROUP BY t.id;\n```\n\nFiltering in ON keeps each team even when no active player matches. A WHERE filter on p.active would discard unmatched rows. COUNT(p.id) ignores the NULL placeholder.",
+      "keyPoints": [
+        "Start from teams and left join players by team ID.",
+        "Filter active players in the join condition.",
+        "Group by team ID and count non-NULL player IDs."
+      ],
+      "followUps": [
+        "What if the only player becomes inactive?"
+      ]
+    }
+  ]
+}
