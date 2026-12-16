@@ -13,6 +13,7 @@ import urllib.error
 from pathlib import Path
 
 from catalog import DATA, SNAPSHOT, build, read_courses
+from catalog_docs import checkout_root, rendered_docs, write_docs
 
 BASE = "https://coursehunter.net"
 UA = "CourseHunter study catalog (metadata only)"
@@ -340,7 +341,7 @@ def prepare(course, previous=None):
     return course
 
 
-def refresh(slugs, snapshot=SNAPSHOT):
+def refresh(slugs, snapshot=SNAPSHOT, *, docs_root=None):
     with tempfile.TemporaryDirectory(dir=snapshot.parent) as temp:
         candidate = Path(temp) / snapshot.name
         original = snapshot.stat().st_mtime_ns
@@ -357,18 +358,30 @@ def refresh(slugs, snapshot=SNAPSHOT):
             for slug in sorted(courses):
                 stream.write(json.dumps(courses[slug], ensure_ascii=False, separators=(",", ":")) + "\n")
         with sqlite3.connect(":memory:") as test_db:
-            build(test_db, snapshot=candidate)
+            stats = build(test_db, snapshot=candidate, graph_stats=docs_root is not None)
+        updates = rendered_docs(docs_root, stats) if docs_root is not None else {}
         if snapshot.stat().st_mtime_ns != original:
             raise RuntimeError("The catalog changed during refresh. Retry with the latest snapshot.")
         os.replace(candidate, snapshot)
+        write_docs(updates)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--slug", action="append", help="update this course (repeatable)")
     parser.add_argument("--limit", type=int, default=30, help="maximum new courses per batch")
-    parser.add_argument("--apply", action="store_true", help="save changes after validation")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--apply", action="store_true", help="save the validated snapshot and sync docs in a checkout")
+    action.add_argument("--sync-docs", action="store_true", help="regenerate catalog statistics without fetching courses")
     args = parser.parse_args()
+    docs_root = checkout_root()
+    if args.sync_docs:
+        if docs_root is None:
+            parser.error("--sync-docs requires a full repository checkout")
+        with sqlite3.connect(":memory:") as db:
+            stats = build(db, graph_stats=True)
+        write_docs(rendered_docs(docs_root, stats))
+        return
     if args.limit < 1:
         parser.error("--limit must be positive")
     if args.slug:
@@ -381,7 +394,7 @@ def main():
         todo = [slug for slug in slugs if slug not in known][:args.limit]
     print(f"{len(todo)} candidates", *todo, sep="\n")
     if args.apply and todo:
-        refresh(todo)
+        refresh(todo, docs_root=docs_root)
 
 
 if __name__ == "__main__":

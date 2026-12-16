@@ -9,8 +9,8 @@
       <path d="M12 14h15M16 8v4m7-4v4"/>
     </g>
     <text x="36" y="21">Graph updated</text>
-    <text x="250" y="21" text-anchor="end" fill="#70efd1" font-weight="bold">Nov 21, 2026</text>
-    <text x="341" y="21" text-anchor="middle"><tspan fill="#70efd1" font-weight="bold">6,867</tspan> courses</text>
-    <text x="500" y="21" text-anchor="middle"><tspan fill="#ffd579" font-weight="bold">390,928</tspan> lessons</text>
+    <text id="graph-date" x="250" y="21" text-anchor="end" fill="#70efd1" font-weight="bold">Nov 21, 2026</text>
+    <text x="341" y="21" text-anchor="middle"><tspan id="course-count" fill="#70efd1" font-weight="bold">6,867</tspan> courses</text>
+    <text x="500" y="21" text-anchor="middle"><tspan id="lesson-count" fill="#ffd579" font-weight="bold">390,928</tspan> lessons</text>
   </g>
 </svg>

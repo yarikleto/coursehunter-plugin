@@ -4,17 +4,20 @@ import json
 import os
 from pathlib import Path
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
-SKILLS = Path(__file__).resolve().parents[1] / "plugins/coursehunter/skills"
+ROOT = Path(__file__).resolve().parents[1]
+SKILLS = ROOT / "plugins/coursehunter/skills"
 SEARCH = SKILLS / "coursehunter-plan"
 SITE = SKILLS / "study-site"
 sys.path.insert(0, str(SEARCH))
 import catalog
+import catalog_docs
 import refresh
 
 
@@ -58,22 +61,38 @@ class PluginTest(unittest.TestCase):
             self.assertIn(edge["from"], nodes)
             self.assertIn(edge["to"], nodes)
 
+    def test_published_catalog_stats(self):
+        with sqlite3.connect(":memory:") as db:
+            stats = catalog.build(db, graph_stats=True)
+        stale = catalog_docs.rendered_docs(ROOT, stats)
+        self.assertFalse(stale, f"Run refresh.py --sync-docs. Stale files: {list(stale)}")
+
     def test_refresh_and_rollback(self):
         snapshot = self.folder / "small.jsonl.gz"
         course = next(catalog.read_courses())
         with gzip.open(snapshot, "wt") as stream:
             stream.write(json.dumps(course) + "\n")
+        docs_root = self.folder / "checkout"
+        (docs_root / "docs/assets").mkdir(parents=True)
+        public_files = ("README.md", "docs/README.md", "docs/assets/graph.svg")
+        for path in public_files:
+            shutil.copyfile(ROOT / path, docs_root / path)
         page = '<script type="application/ld+json">{"@type":"Course","name":"Kafka","inLanguage":"en"}</script>'
         with patch.object(refresh, "fetch", return_value=page):
-            refresh.refresh(["sample"], snapshot)
+            refresh.refresh(["sample"], snapshot, docs_root=docs_root)
         new = {c["slug"]: c for c in catalog.read_courses(snapshot)}
         self.assertEqual(new[course["slug"]], course)
         self.assertEqual(new["sample"]["_tech"]["kafka"], "primary")
+        docs_before = {path: (docs_root / path).read_bytes() for path in public_files}
+        self.assertIn(b"2 courses", docs_before["README.md"])
+        self.assertIn(b"2 courses", docs_before["docs/README.md"])
+        self.assertIn(b"2 courses", docs_before["docs/assets/graph.svg"])
         before = snapshot.read_bytes()
         with patch.object(refresh, "fetch", side_effect=[page, "<html>error</html>"]):
             with self.assertRaises(ValueError):
-                refresh.refresh(["other", "invalid"], snapshot)
+                refresh.refresh(["other", "invalid"], snapshot, docs_root=docs_root)
         self.assertEqual(snapshot.read_bytes(), before)
+        self.assertEqual({path: (docs_root / path).read_bytes() for path in public_files}, docs_before)
 
     def test_study_site(self):
         target = self.folder / "study site"

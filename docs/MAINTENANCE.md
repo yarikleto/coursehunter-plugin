@@ -25,7 +25,7 @@ Run these commands from the repository root. Catalog refresh needs Python 3.10+ 
    python3 "$catalog_dir/refresh.py" --slug COURSE_SLUG --slug ANOTHER_COURSE_SLUG --apply
    ```
 
-   The command prints the checked slugs, pauses at least one second between requests, and validates a candidate snapshot before replacing the current one. Removed sitemap entries stay in the snapshot. If a fetch, parse, or index validation fails, report the error and keep the existing snapshot.
+   The command prints the checked slugs, pauses at least one second between requests, and validates a candidate snapshot before replacing the current one. In a full checkout it also updates the README badge, its alt text, and the catalog summary in the guide. The date is the most recent fetch of any listing. Removed sitemap entries stay in the snapshot. A fetch, parse, or validation failure leaves the existing snapshot in place.
 
 3. Inspect the courses printed by the refresh, verify their tags against the listing and lesson titles, and run the tests. Replace `COURSE_SLUG` with one of the checked slugs and repeat the inspection for the other changed courses.
 
@@ -37,8 +37,9 @@ Run these commands from the repository root. Catalog refresh needs Python 3.10+ 
    git status --short
    ```
 
-4. Update the date and counts in [the badge SVG](assets/graph.svg), its alt text in [the project README](../README.md), and [the catalog statistics in the guide](README.md#catalog-and-graph). Use the latest fetch date from `ch.py stats`. It reflects the most recently fetched listing. Run `python3 "$catalog_dir/catalog.py" > "$catalog_dir/graph.json"` to get the node and edge counts. The export is ignored by Git.
-5. Summarize how many courses were added or rechecked, the before-and-after counts, the latest fetch date, and the verification results. Include any listings that failed or have uncertain tags. If the task also includes a release, follow the release steps below.
+4. Summarize how many courses were added or rechecked, the before-and-after counts, the latest fetch date, and the verification results. Include any listings that failed or have uncertain tags. If the task also includes a release, follow the release steps below.
+
+After editing graph data directly, or if a refresh was interrupted while writing docs, run `python3 "$catalog_dir/refresh.py" --sync-docs`. It regenerates the published statistics from the current local snapshot without a network request. The test suite checks that the published statistics match the graph.
 
 ## Review tags and prerequisites
 

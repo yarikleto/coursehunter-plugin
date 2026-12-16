@@ -20,7 +20,7 @@ def read_courses(path=SNAPSHOT):
             yield json.loads(line)
 
 
-def build(db, output=None, snapshot=SNAPSHOT):
+def build(db, output=None, snapshot=SNAPSHOT, *, graph_stats=False):
     courses = list(read_courses(snapshot))
     tax = json.loads((DATA / "taxonomy.json").read_text(encoding="utf-8"))
     skills = json.loads((DATA / "skills.json").read_text(encoding="utf-8"))
@@ -131,7 +131,7 @@ def build(db, output=None, snapshot=SNAPSHOT):
         db.execute(f"CREATE INDEX IF NOT EXISTS ix_{re.sub(r'[^a-z]', '_', ix)} ON {ix}")
     db.commit()
 
-    if output is None:
+    if output is None and not graph_stats:
         return
     # ---------- graph.json ----------
     nodes, edges = [], []
@@ -179,8 +179,19 @@ def build(db, output=None, snapshot=SNAPSHOT):
     for k, v in sources.items():
         nodes.append({"id": f"source:{k}", "type": "source", "name": v})
 
-    json.dump({"built": max(c["fetched"] for c in courses), "nodes": nodes, "edges": edges},
-              output, ensure_ascii=False)
+    latest_fetch = max(c["fetched"] for c in courses)
+    if output is not None:
+        json.dump({"built": latest_fetch, "nodes": nodes, "edges": edges}, output, ensure_ascii=False)
+    if graph_stats:
+        return {
+            "latest_fetch": latest_fetch,
+            "courses": len(courses),
+            "lessons": sum(len(c.get("lessons") or []) for c in courses),
+            "skills": len(requirements),
+            "technologies": len(techs),
+            "nodes": len(nodes),
+            "edges": len(edges),
+        }
 
 
 def index_path():

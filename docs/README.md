@@ -60,7 +60,11 @@ The app supports self-assessment and feedback from the agent on request. The opt
 
 ## Catalog and graph
 
-The November 21, 2026 snapshot of public CourseHunter listings contains 6,867 courses, 390,928 lesson records, 42 skills, and 173 technologies. The graph has 8,116 nodes and 93,918 edges. Editorial and automated tags distinguish primary and secondary coverage. Prerequisite links suggest a study order, and the agent checks recommendations against specific lessons. [CourseHunter](https://coursehunter.net/)
+<!-- catalog-stats:start -->
+The catalog contains 6,867 courses, 390,928 lesson records, 42 skills, and 173 technologies. The graph has 8,116 nodes and 93,918 edges. The most recent listing fetch was November 21, 2026.
+<!-- catalog-stats:end -->
+
+Editorial and automated tags distinguish primary and secondary coverage. Prerequisite links suggest a study order, and the agent checks recommendations against specific lessons. [CourseHunter](https://coursehunter.net/)
 
 The download includes course metadata, lesson titles and durations, annotations, and graph relationships. Source catalog entries retain their original languages. Course videos, downloads, user comments, and roadmap.sh text are excluded. Watching a course may require a separate account and access. This is an independent project.
 
