@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="32" viewBox="0 0 580 32" role="img" aria-labelledby="title">
+  <title id="title">Graph updated Nov 21, 2026 · 6,867 courses · 390,928 lessons</title>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#dce6f0">
+    <rect width="262" height="32" rx="8" fill="#16263b"/>
+    <rect x="272" width="138" height="32" rx="8" fill="#16263b"/>
+    <rect x="420" width="160" height="32" rx="8" fill="#16263b"/>
+    <g fill="none" stroke="#70efd1" stroke-width="1.6" stroke-linecap="round">
+      <rect x="12" y="10" width="15" height="14" rx="2"/>
+      <path d="M12 14h15M16 8v4m7-4v4"/>
+    </g>
+    <text x="36" y="21">Graph updated</text>
+    <text x="250" y="21" text-anchor="end" fill="#70efd1" font-weight="bold">Nov 21, 2026</text>
+    <text x="341" y="21" text-anchor="middle"><tspan fill="#70efd1" font-weight="bold">6,867</tspan> courses</text>
+    <text x="500" y="21" text-anchor="middle"><tspan fill="#ffd579" font-weight="bold">390,928</tspan> lessons</text>
+  </g>
+</svg>

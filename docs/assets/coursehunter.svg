@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="380" viewBox="0 0 1440 380" role="img" aria-labelledby="title desc">
+  <title id="title">CourseHunter</title>
+  <desc id="desc">A learning advisor for Claude Code and Codex. An open book with a star sits at the center of a network of lessons.</desc>
+  <defs>
+    <radialGradient id="sky" cx="79%" cy="47%" r="77%">
+      <stop stop-color="#104554"/>
+      <stop offset=".52" stop-color="#102438"/>
+      <stop offset="1" stop-color="#0c1628"/>
+    </radialGradient>
+    <linearGradient id="paper" x2=".9" y2="1">
+      <stop stop-color="#d4fff6"/>
+      <stop offset=".55" stop-color="#65f3d4"/>
+      <stop offset="1" stop-color="#28c6b8"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#138a9e"/>
+      <stop offset=".48" stop-color="#25cfbd"/>
+      <stop offset="1" stop-color="#9cffe4"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#a8f5ff" opacity=".19"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop offset="0" stop-color="white" stop-opacity="0"/>
+      <stop offset=".65" stop-color="white"/>
+    </linearGradient>
+    <mask id="edge"><rect x="680" width="760" height="380" fill="url(#fade)"/></mask>
+    <clipPath id="card"><rect width="1440" height="380" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="1440" height="380" fill="url(#sky)"/>
+    <rect x="680" width="760" height="380" fill="url(#dots)" mask="url(#edge)"/>
+    <g fill="none" stroke="#5cb9c4" stroke-width="2" opacity=".35">
+      <circle cx="1130" cy="190" r="166" stroke-dasharray="3 9"/>
+      <circle cx="1130" cy="190" r="223" opacity=".5"/>
+      <path d="M825 -8 935 75 879 201 982 296 1010 394 M935 75 1075 -20 M879 201 808 289 720 306 M808 289 856 395 M1271 -20 1328 104 1450 60 M1328 104 1386 235 1277 303 1252 386 M1386 235 1455 274 M1277 303 1410 390"/>
+    </g>
+    <g fill="#72abbc">
+      <circle cx="935" cy="75" r="7"/><circle cx="879" cy="201" r="5"/>
+      <circle cx="808" cy="289" r="5"/><circle cx="982" cy="296" r="7"/>
+      <circle cx="1328" cy="104" r="6"/><circle cx="1386" cy="235" r="6"/>
+      <circle cx="1277" cy="303" r="5"/>
+    </g>
+    <path d="M706 411 885 320Q905 310 916 290L961 203Q973 180 1001 180H1226Q1266 180 1286 155L1356 68Q1371 50 1394 47L1470 37" fill="none" stroke="#5de8ce" stroke-width="4"/>
+    <g fill="#123143" stroke="#64f6d3" stroke-width="5">
+      <circle cx="897" cy="312" r="11"/><circle cx="974" cy="187" r="9"/>
+      <circle cx="1296" cy="143" r="9"/><circle cx="1373" cy="54" r="11"/>
+    </g>
+    <g id="logo" transform="translate(1130 190)">
+      <circle r="143" fill="#0b1b2e" stroke="#2d6270" stroke-width="3"/>
+      <path fill="#128c9d" d="M-103 -31Q-58 -30 0 6Q58 -30 103 -31V62Q53 62 0 91Q-53 62 -103 62Z"/>
+      <path fill="url(#paper)" d="M-89 -52Q-41 -49 0 -14V76Q-36 46 -89 44Z"/>
+      <path fill="url(#fold)" d="M89 -52Q41 -49 0 -14V76Q36 46 89 44Z"/>
+      <path fill="#ffd579" d="M0 -112Q5 -78 38 -70Q5 -63 0 -29Q-5 -63 -38 -70Q-5 -78 0 -112Z"/>
+      <path fill="#fff3cd" d="M-47 -87Q-45 -76 -35 -74Q-45 -72 -47 -61Q-49 -72 -59 -74Q-49 -76 -47 -87Z M49 -63Q51 -55 58 -54Q51 -52 49 -45Q47 -52 40 -54Q47 -55 49 -63Z"/>
+    </g>
+    <g font-family="Arial, Helvetica, sans-serif">
+      <text x="74" y="195" font-weight="700" font-size="111" letter-spacing="-5" fill="#f8fbff">Course<tspan fill="#70efd1">Hunter</tspan></text>
+      <text x="80" y="262" font-size="35" fill="#cfdfeb" letter-spacing="-.55">A learning advisor for Claude Code and Codex</text>
+    </g>
+  </g>
+</svg>
