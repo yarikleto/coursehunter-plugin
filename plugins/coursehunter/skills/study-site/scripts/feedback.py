@@ -74,9 +74,8 @@ def cmd_add(site, src):
         if not arr:
             print(f"skip {qid}: no answer", file=sys.stderr)
             continue
-        fb.setdefault("forAt", arr[-1]["at"])
-        if not any(a.get("at") == fb["forAt"] for a in arr):
-            print(f"skip {qid}: forAt {fb['forAt']} matches no answer", file=sys.stderr)
+        if not isinstance(fb, dict) or fb.get("forAt") != arr[-1]["at"]:
+            print(f"skip {qid}: forAt must match the latest answer", file=sys.stderr)
             continue
         if not isinstance(fb.get("score"), (int, float)) or not 0 <= fb["score"] <= 10:
             print(f"skip {qid}: score must be 0-10", file=sys.stderr)

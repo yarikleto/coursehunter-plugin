@@ -57,4 +57,10 @@ Give a clear recommendation first, including why it fits the user's situation. O
 
 For a path, order by demonstrated dependencies. Combine repeated courses and overlapping lessons. For each step give **outcome → resource → practice → pass/skip criterion → fallback on failure**. A passing learner moves on. A failing learner retries the specific weakness with fresh input. End when the original goal is met. Do not equate watch time with skill.
 
-For a schedule use real hours = selected video time / agreed speed + reading + practice + review. Default to 1×. Budget all required work against the deadline, make overflow explicit and cut lower priorities first. Mark estimates. Save a requested plan in `study-plans/<goal>.md` or the user's chosen path. For a requested interactive plan, read the sibling `../study-site/SKILL.md` and carry the same outcomes, URLs, time limits and tests into the app. A simple recommendation is a chat answer.
+For a schedule use real hours = selected video time / agreed speed + reading + practice + review. Default to 1×. Budget all required work against the deadline, make overflow explicit and cut lower priorities first. Mark estimates.
+
+## 5. Deliver the requested format
+
+For a UI plan, interactive roadmap, dashboard or study site, follow [study-site](../study-site/SKILL.md) to build, launch and verify the bundled React and [beUI](https://beui.dev/) app. Carry the same outcomes, URLs, time limits and tests into the working interface. Give the learner the local URL and the first action.
+
+Save a written plan in `study-plans/<goal>.md` or the user's chosen path. A simple recommendation is a chat answer.

@@ -112,3 +112,64 @@ class PluginTest(unittest.TestCase):
         plan["weeks"][0]["items"][0]["questions"] = ["joins-999"]
         path.write_text(json.dumps(plan))
         self.assertIn("unknown question", self.run_tool(tool, "validate", target, ok=False))
+
+    def test_study_publication(self):
+        site = self.folder / "publication"
+        shutil.copytree(SITE / "example", site)
+        tool = SITE / "scripts/build.py"
+        self.run_tool(tool, "validate", site, "--strict")
+        path = site / "data/plan.json"
+        index = site / "data/questions/index.json"
+        plan = json.loads(path.read_text())
+        plan.update(mode="scheduled", start="2026-12-14", end="2026-12-20",
+                    hoursPerWeek=0.75, dailyNewQuestions=0)
+        week = plan["weeks"][0]
+        week["start"] = plan["start"]
+        path.write_text(json.dumps(plan))
+        self.run_tool(tool, "validate", site, "--strict")
+        index.write_text("untouched")
+        project = week["items"][-1]
+        project.pop("tasks")
+        project["questions"] = ["joins-002"]
+        project["topics"] = []
+        week.pop("goal")
+        week["start"] = "2026-12-15"
+        path.write_text(json.dumps(plan))
+        output = self.run_tool(tool, "validate", site, "--strict", ok=False)
+        for expected in ("missing goal", "expected start", "observable tasks", "undeclared item topic",
+                         "missing required open", "no assignment links this question"):
+            self.assertIn(expected, output)
+        self.assertEqual(index.read_text(), "untouched")
+        self.run_tool(tool, "validate", site)
+        plan["dailyNewQuestions"] = -1
+        plan["links"] = [{"title": "Missing", "url": "/files/missing.md"}]
+        path.write_text(json.dumps(plan))
+        output = self.run_tool(tool, "validate", site, "--strict", ok=False)
+        self.assertIn("dailyNewQuestions", output)
+        self.assertIn("missing or unsafe material", output)
+
+    def test_study_quiz_rejects_invalid_keys(self):
+        site = self.folder / "bad keys"
+        shutil.copytree(SITE / "example", site)
+        bank = site / "data/questions/joins.json"
+        data = json.loads(bank.read_text())
+        data["questions"][0]["answer"] = [1, 1]
+        data["questions"][1]["answer"] = [False]
+        bank.write_text(json.dumps(data))
+        output = self.run_tool(SITE / "scripts/build.py", "validate", site, "--topic", "joins", ok=False)
+        self.assertIn("duplicate answer index", output)
+        self.assertIn("option indices", output)
+
+    def test_feedback_is_for_latest_attempt(self):
+        site = self.folder / "feedback"
+        shutil.copytree(SITE / "example", site)
+        state = site / "state"
+        state.mkdir()
+        tool = SITE / "scripts/feedback.py"
+        answers = {"joins-003": [{"at": "first"}, {"at": "second"}]}
+        (state / "answers.json").write_text(json.dumps(answers))
+        review = state / "review.json"
+        for stamp, merged in [("second", 1), ("first", 0), (None, 0)]:
+            review.write_text(json.dumps({"joins-003": {"forAt": stamp, "score": 9}}))
+            self.assertIn(f"merged {merged}", self.run_tool(tool, "add", site, review))
+        self.assertEqual(json.loads(self.run_tool(tool, "pending", site)), [])

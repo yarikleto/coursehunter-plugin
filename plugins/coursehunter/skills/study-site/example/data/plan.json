@@ -34,7 +34,7 @@
           "questions": [
             "joins-001"
           ],
-          "how": "In six minutes, list the rows returned by an INNER JOIN and a LEFT JOIN. Join customers 1, 2 and 3 to orders A and B for customer 1 and C for customer 2. Check your answer below. If both lists are correct and you can explain each row, skip the optional lesson."
+          "how": "In six minutes, list the rows returned by an INNER JOIN and a LEFT JOIN. Join customers 1, 2 and 3 to orders A and B for customer 1 and C for customer 2. Check your answer in Quiz. If both lists are correct and you can explain each row, skip the optional lesson."
         },
         {
           "id": "watch-joins",
@@ -48,7 +48,7 @@
           ],
           "meta": "Academind Pro · English · beginner",
           "watch": "90–91 and 94–95 · 18 min 27 s at 1× plus notes",
-          "why": "Review the pair you missed. Repeat the prediction with a fourth customer and no new orders."
+          "why": "Use lessons 90–91 for repeated INNER JOIN matches and 94–95 for unmatched LEFT JOIN rows. Retry with a fourth customer and no new orders."
         },
         {
           "id": "join-lab",
@@ -62,7 +62,7 @@
             "joins-002",
             "joins-003"
           ],
-          "how": "Use a scratch SQLite database or work on paper. Spend 25 minutes on the report, then 14 minutes on the two checks below. Save your query and its output in Notes.\n\n```sql\nCREATE TABLE customers (id INTEGER PRIMARY KEY);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER);\nINSERT INTO customers VALUES (1),(2),(3);\nINSERT INTO orders VALUES (10,1),(11,1),(12,2);\n```\n\nReturn each customer ID and its order count. If the empty customer is missing, revisit lesson 94. If their count is wrong, trace which column you counted.",
+          "how": "Return each customer ID and its order count in an empty SQLite database or on paper. Spend 25 minutes on the report, then 14 minutes on the checks in Quiz. Save your query and its output in Notes.\n\n```sql\nCREATE TABLE customers (id INTEGER PRIMARY KEY);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER);\nINSERT INTO customers VALUES (1),(2),(3);\nINSERT INTO orders VALUES (10,1),(11,1),(12,2);\n```\n\nIf the empty customer is missing, revisit lesson 94. If their count is wrong, trace which column you counted.",
           "tasks": [
             {
               "id": "counts",
@@ -74,7 +74,7 @@
             },
             {
               "id": "transfer",
-              "title": "Explain how the same query works for teams with no players."
+              "title": "Keep teams with no players or only inactive players. Verify both counts are zero."
             }
           ]
         }

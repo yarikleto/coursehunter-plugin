@@ -40,7 +40,7 @@ def main():
         pool = req_items if req_items else w["items"]
         wt = wd = 0.0
         for it in pool:
-            h = it.get("hours") or 1
+            h = it.get("hours", 1)
             tasks = it.get("tasks") or []
             frac = 1.0 if done(it["id"]) else (sum(1 for t in tasks if done(t["id"])) / len(tasks) if tasks else 0.0)
             wt += h

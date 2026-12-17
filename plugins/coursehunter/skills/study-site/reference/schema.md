@@ -9,7 +9,7 @@ Keep every ID stable across updates. Use the learner's language for all content.
 - Use a unique id, title, short outcome in subtitle, mode, weeks and topics. Choose gradingStyle practice (default), interview or cs-rigor. dailyNewQuestions limits new cards per day.
 - For self-paced mode omit dates. For scheduled mode add ISO start, end, hoursPerWeek and a start date for each week, seven days apart. Number weeks consecutively from 1. Each has n, title, goal and nonempty items.
 - Optional phases contain id, title, weeks as [first,last] and color. Set elective true for separate progress. Topics have id, title, summary, weeks and color. Colors are teal, blue, violet, pink and amber.
-- Items require id, title, positive hours and kind (course, reading, practice, project, milestone). For courses include a verified url, watch, why, meta and any warning. For practice and projects include how with the actual assignment. Use tasks as a list of {id,title} checkboxes, topics and questions as lists of IDs. Use optional true for a skippable resource. A required course or reading gates its cards in the daily queue. A direct quiz link allows a pre-test.
+- Items require id, title, positive hours and kind (course, reading, practice, project, milestone). For courses include a verified url, watch, why, meta and any warning. For practice and projects include how with the actual assignment. Use tasks as a list of {id,title} checkboxes, topics and questions as lists of IDs. Use optional true for a skippable resource. See the daily review rules below.
 - Use HTTPS URLs for courses. Additional links at plan or item level use {title,url}. The only local links allowed are /files/relative-name.md under SITE/materials (md, txt or json). Use plain Markdown, lists, fenced code, bold and inline code in how.
 - Budget required hours per unit and show optional hours separately. Never count both a whole course and a selection from it.
 
@@ -57,3 +57,14 @@ the model answer and ticking key points.
 ```
 
 `forAt` = the `at` of the answer that was graded; the app shows feedback only for that attempt.
+
+## Publication checks
+
+Use `build.py validate SITE --strict` for a complete generated site. Supply a subtitle, a daily new-card limit, and a goal for each unit. Scheduled plans need a weekly budget and consecutive unit start dates. Each unit needs a required practice or project and both MCQ and open checks linked to required items. Link every required item to questions in its declared topics and every question to an item. Projects need observable tasks. Courses need watch, why and meta. Optional resources may omit questions. Plain validation supports existing plans with fewer fields.
+
+## Daily review
+
+- A linked question enters the new queue when any assignment that owns it is complete. Completion by all subtasks also counts. The learner can start a quiz directly before completing the item. Grading that pre-test starts its own review schedule.
+- Due cards come first, oldest deadline first, even after the plan ends. The daily limit (0–200) applies only to unseen cards in the daily queue. Zero pauses new cards. Direct practice remains available. New cards rotate across eligible topics.
+- Again retries in the session and remains due today until passed. Hard and Good initially return in one day, Easy in four. A second Good returns in three days. Subsequent intervals adapt to earlier grades. A card with an interval of at least 21 days counts as mastered and still comes back when due. Extra cram practice on a future card preserves its due date.
+- The browser owns the schedule and uses local calendar days. A stable question ID keeps the prior schedule across site updates. Feedback for one answer must never be attached to a newer attempt.

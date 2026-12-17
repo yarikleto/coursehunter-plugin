@@ -1,5 +1,9 @@
-/* study-site app — vanilla JS, no build step. Data: /data/plan.json, /data/questions/*.json; state via /api. */
-'use strict';
+import { createRoot } from 'react-dom/client';
+import { useLayoutEffect } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, CalendarDays, ChartNoAxesColumn, Check,
+  ChevronDown, ChevronLeft, ChevronRight, CirclePlay, Clock3, Flag, Flame, Layers, LayoutDashboard, LibraryBig, ListChecks,
+  MessageSquareText, PencilLine, Settings, SquareTerminal } from 'lucide-react';
+import { ExpandingArrowButton, Tabs, TaskCheck } from './beui';
 
 const S = {
   plan: null, topics: {}, itemMap: {}, banks: {}, qmap: {}, index: null,
@@ -52,6 +56,7 @@ function inline(s, opt = {}) {
     if (!l) return t;
     return `<a href="${esc(l.href)}"${l.ext ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`;
   });
+  s = s.replace(/\*\*([^*]+)\*([^*]+)\*\*\*/g, '<b>$1<i>$2</i></b>');
   s = s.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[\s(])\*([^*\s][^*]*)\*(?=[\s).,;:!?]|$)/g, '$1<i>$2</i>');
   s = s.replace(/\u0000(\d+)\u0000/g, (m, i) => `<code>${esc(codes[+i])}</code>`);
   return s;
@@ -116,6 +121,12 @@ function md(src, opt = {}) {
     if (!buf.length) buf.push(lines[i++]);
     out.push(`<p>${inline(buf.join(' '), opt)}</p>`);
   }
+  if (opt.brief && out.length > 1 && src.length > 600) {
+    const steps = out.findIndex(block => block.startsWith('<ol>'));
+    const first = steps >= 0 && steps < 3 ? steps + 1 : 1;
+    if (first === out.length) return out.join('');
+    return out.slice(0, first).join('') + '<details class="more"><summary>Full instructions</summary>' + out.slice(first).join('') + '</details>';
+  }
   return out.join('');
 }
 
@@ -123,7 +134,7 @@ function md(src, opt = {}) {
 async function getJSON(url) { const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); }
 function defaults() {
   return { version: 1, items: {}, notes: {}, srs: {}, activity: {}, algo: { solved: 0, log: [] },
-    settings: { dailyNew: S.plan?.dailyNewQuestions || 20 } };
+    settings: { dailyNew: S.plan?.dailyNewQuestions ?? 20 } };
 }
 async function load() {
   S.plan = await getJSON('/data/plan.json');
@@ -142,7 +153,7 @@ async function load() {
   }
   for (const k of ['items', 'notes', 'srs', 'activity']) S.progress[k] ||= {};
   S.progress.algo ||= { solved: 0, log: [] };
-  S.progress.settings ||= { dailyNew: S.plan.dailyNewQuestions || 20 };
+  S.progress.settings ||= { dailyNew: S.plan.dailyNewQuestions ?? 20 };
   try { S.index = await getJSON('/data/questions/index.json'); } catch (e) { S.index = { banks: [] }; }
   await Promise.all((S.index.banks || []).map(async (b) => {
     try {
@@ -174,6 +185,7 @@ async function postAnswer(qid, text, self, points, existingAt = null) {
     const body = { qid, text, self, points };
     if (existingAt) body.at = existingAt;
     const r = await fetch('/api/answer', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(r.status);
     const j = await r.json(); entry.at = j.at || entry.at;
   } catch (e) { toast('The answer was not saved on the server'); }
   const arr = (S.answers[qid] ||= []);
@@ -247,11 +259,14 @@ function itemFrac(it) {
   const t = it.tasks || [];
   return t.length ? t.filter((x) => isDone(x.id)).length / t.length : 0;
 }
+function requiredItems(w) {
+  const req = w.items.filter(it => !it.optional);
+  return req.length ? req : w.items;
+}
 function weekStats(w) {
-  const req = w.items.filter((it) => !it.optional);
-  const pool = req.length ? req : w.items;
+  const pool = requiredItems(w);
   let total = 0, done = 0;
-  for (const it of pool) { const h = it.hours || 1; total += h; done += h * itemFrac(it); }
+  for (const it of pool) { const h = it.hours ?? 1; total += h; done += h * itemFrac(it); }
   return { total, done, frac: total ? done / total : 0 };
 }
 function planStats() {
@@ -294,11 +309,12 @@ function schedule(qid, grade, opts = {}) {
   const mins = Math.min(now - S.lastAction, 5 * 60000) / 60000; S.lastAction = now;
   act('reviews'); if (isNew) act('new'); if (grade !== 'again') act('correct'); act('minutes', +mins.toFixed(2));
   if (opts.cram && prev && prev.due > today()) { save(); return; } // cramming does not reschedule cards that aren't due
-  let { ease = 2.5, interval = 0, reps = 0, lapses = 0 } = prev || {};
-  if (grade === 'again') { if (reps > 0) lapses++; reps = 0; interval = 0; ease = Math.max(1.3, ease - 0.2); }
-  else if (grade === 'hard') { interval = reps === 0 ? 1 : Math.max(interval + 1, Math.round(interval * 1.2)); ease = Math.max(1.3, ease - 0.15); reps++; }
-  else if (grade === 'good') { interval = reps === 0 ? 1 : reps === 1 ? 3 : Math.max(interval + 1, Math.round(interval * ease)); reps++; }
-  else { interval = reps === 0 ? 4 : Math.max(interval + 2, Math.round(interval * ease * 1.3)); ease += 0.15; reps++; }
+  const interval = grade === 'again' ? 0 : previewInterval(prev || {}, grade);
+  let { ease = 2.5, reps = 0, lapses = 0 } = prev || {};
+  if (grade === 'again' && reps > 0) lapses++;
+  reps = grade === 'again' ? 0 : reps + 1;
+  if (grade === 'again' || grade === 'hard') ease = Math.max(1.3, ease - (grade === 'again' ? 0.2 : 0.15));
+  if (grade === 'easy') ease += 0.15;
   p.srs[qid] = { ease: +ease.toFixed(2), interval, reps, lapses, due: addDays(today(), interval), last: new Date().toISOString(), lastGrade: grade };
   save();
 }
@@ -337,7 +353,7 @@ function unlockedTopics() {
   }).map((t) => t.id);
 }
 function newToday() { return S.progress.activity[today()]?.new || 0; }
-function newQuota() { return Math.max(0, (S.progress.settings.dailyNew || 20) - newToday()); }
+function newQuota() { return Math.max(0, (S.progress.settings.dailyNew ?? 20) - newToday()); }
 function orderNew(ids) {
   const order = Object.fromEntries((S.plan.topics || []).map((t, i) => [t.id, i]));
   return ids.sort((a, b) => {
@@ -361,140 +377,222 @@ function itemQuizStats(it) {
   }
   return st;
 }
-function courseGateMaps() {
-  const owners = {}; const topicCourses = {};
-  const cw = Math.max(1, currentWeek());
-  for (const w of S.plan.weeks || []) {
-    for (const it of w.items || []) {
-      if (it.optional || (it.kind !== 'course' && it.kind !== 'reading')) continue;
-      for (const qid of it.questions || []) (owners[qid] ||= []).push(it.id);
-      if ((isSelfPaced() || w.n <= cw) && it.topics?.length) (topicCourses[it.topics[0]] ||= []).push(it.id);
-    }
-  }
-  return { owners, topicCourses };
-}
-function isNewCardUnlocked(qid, unlockedSet, owners, topicCourses) {
-  const entry = S.qmap[qid]; if (!entry) return false;
-  const courseIds = owners[qid];
-  if (courseIds && courseIds.length) return courseIds.some((id) => isDone(id));
-  if (!unlockedSet.has(entry.topic)) return false;
-  const tCourses = topicCourses[entry.topic];
-  if (tCourses && tCourses.length) return tCourses.some((id) => isDone(id));
-  return true;
-}
 function dailyQueue() {
   const all = Object.keys(S.qmap);
+  // A deliberate pre-test also starts review. Due cards always precede the new-card quota.
   const due = all.filter(isDue).sort((a, b) => S.progress.srs[a].due.localeCompare(S.progress.srs[b].due));
+  const quota = newQuota();
+  if (!quota) return { due, fresh: [] };
+  const linked = new Set(), ready = new Set();
+  const gatedTopics = new Set(), startedTopics = new Set();
+  for (const { it } of Object.values(S.itemMap)) {
+    const done = itemFrac(it) >= 1;
+    for (const id of it.questions || []) {
+      linked.add(id);
+      if (done) ready.add(id);
+    }
+    // Older plans can contain topic-only questions with no item links.
+    if (!it.optional && (it.kind === 'course' || it.kind === 'reading')) {
+      for (const topic of it.topics || []) {
+        gatedTopics.add(topic);
+        if (done) startedTopics.add(topic);
+      }
+    }
+  }
   const unlocked = new Set(unlockedTopics());
-  const { owners, topicCourses } = courseGateMaps();
+  const available = all.filter(id => {
+    if (S.progress.srs[id]) return false;
+    if (linked.has(id)) return ready.has(id);
+    const { topic } = S.qmap[id];
+    return unlocked.has(topic) && (!gatedTopics.has(topic) || startedTopics.has(topic));
+  });
   // round-robin new cards across unlocked topics so one topic doesn't eat the quota
   const byTopic = {};
-  for (const id of orderNew(all.filter((id) => !S.progress.srs[id] && isNewCardUnlocked(id, unlocked, owners, topicCourses)))) {
+  for (const id of orderNew(available)) {
     (byTopic[S.qmap[id].topic] ||= []).push(id);
   }
   const fresh = []; const lists = Object.values(byTopic); let k = 0;
-  while (fresh.length < newQuota() && lists.some((l) => l.length)) { const l = lists[k++ % lists.length]; if (l.length) fresh.push(l.shift()); }
+  while (fresh.length < quota && lists.some((l) => l.length)) { const l = lists[k++ % lists.length]; if (l.length) fresh.push(l.shift()); }
   return { due, fresh };
 }
 function totalDue() { return Object.keys(S.qmap).filter(isDue).length; }
 
-/* ---------------------------------------------------------------- nav */
-function renderNav() {
-  const due = totalDue();
-  const pending = pendingFeedback().length;
-  const cw = currentWeek();
-  const r = location.hash || '#/';
-  const route = r.split('?')[0];
-  const a = (href, label, extra = '') => {
-    const active = route === href || (href !== '#/' && route.startsWith(href + '/'));
-    return `<a href="${href}" class="${active ? 'active' : ''}">${label}${extra}</a>`;
-  };
-  let h = a('#/', 'Overview')
-    + a('#/review', 'Review', `<span class="count ${due ? 'hot' : ''}">${due || ''}</span>`)
-    + a('#/topics', 'Topics')
-    + a('#/answers', 'My answers', pending ? `<span class="count">${pending}</span>` : '')
-    + a('#/stats', 'Stats')
-    + a('#/settings', 'Settings')
-    + `<div class="nav-label">${esc(unitName(true))}</div>`;
-  for (const w of S.plan.weeks) {
-    const st = weekStats(w); const pct = Math.round(st.frac * 100);
-    h += `<a href="#/week/${w.n}" class="wk ${w.n === cw ? 'now' : ''} ${route === `#/week/${w.n}` ? 'active' : ''}" title="${esc(w.title)}${isElectiveWeek(w.n) ? ' (Elective)' : ''}">${esc(unitName(false))} ${w.n}<span class="count">${pct ? pct + '%' : ''}</span></a>`;
-  }
-  if ((S.plan.links || []).length) {
-    h += '<div class="nav-label">Materials</div>';
-    for (const l of S.plan.links) {
-      const li = linkHref(l.url, '');
-      if (li) h += `<a href="${esc(li.href)}"${li.ext ? ' target="_blank" rel="noopener"' : ''}>${esc(l.title)}</a>`;
-    }
-  }
-  document.getElementById('nav').innerHTML = h;
-  const td = document.getElementById('topbar-due');
-  td.textContent = due ? `${due} due` : '';
-}
-
-/* ---------------------------------------------------------------- views */
+/* ---------------------------------------------------------------- study plan */
+const navRoot = createRoot(document.getElementById('nav'));
+const planRoot = createRoot(document.getElementById('plan'));
 const KIND = { course: 'Course', project: 'Project', practice: 'Practice', reading: 'Reading', milestone: 'Milestone' };
+const kindIcons = { course: CirclePlay, project: SquareTerminal, practice: PencilLine, reading: BookOpen, milestone: Flag };
 const tcolor = (c) => `var(--c-${['teal', 'blue', 'violet', 'pink', 'amber'].includes(c) ? c : 'blue'})`;
+function duration(hours) {
+  const minutes = Math.round(hours * 60);
+  return [minutes >= 60 && Math.floor(minutes / 60) + ' h', minutes % 60 && minutes % 60 + ' min'].filter(Boolean).join(' ') || '0 min';
+}
 
-function viewHome() {
-  const cw = currentWeek(); const ps = planStats(); const W = S.plan.weeks.length;
-  let when;
-  if (isSelfPaced()) {
-    when = ps.elTotalMods
-      ? `Self-paced · ${unitName(false)} ${cw} of ${W} · ${ps.coreDoneMods} of ${ps.coreTotalMods} core done`
-      : `Self-paced · ${unitName(false)} ${cw} of ${W} · ${ps.coreDoneMods} done`;
-  } else {
-    const dayN = diffDays(today(), S.plan.start) + 1;
-    const totalDays = diffDays(S.plan.end || addDays(S.plan.start, W * 7 - 1), S.plan.start) + 1;
-    when = dayN < 1 ? `Starts in ${1 - dayN} ${plural(1 - dayN, 'day', 'days', 'days')}, ${fmtDate(S.plan.start)}` : dayN > totalDays ? 'Plan finished' : `Week ${cw} of ${W} · day ${dayN} of ${totalDays}`;
-  }
-  const { due, fresh } = dailyQueue();
-  const totalQ = Object.keys(S.qmap).length; const learned = Object.keys(S.progress.srs).filter((k) => S.qmap[k]).length;
+function renderNav() {
+  const route = (location.hash || '#/').split('?')[0];
+  const due = totalDue();
+  const cw = currentWeek();
+  const entries = [
+    ['#/', 'Overview', LayoutDashboard], ['#/review', 'Review', Layers, due],
+    ['#/topics', 'Topics', LibraryBig], ['#/answers', 'My answers', MessageSquareText, pendingFeedback().length],
+    ['#/stats', 'Stats', ChartNoAxesColumn], ['#/settings', 'Settings', Settings],
+  ];
+  navRoot.render(<>
+    {entries.map(([href, label, Icon, count]) =>
+      <a key={href} href={href} aria-current={route === href || (href === '#/topics' && route.startsWith('#/topic/')) ? 'page' : undefined}>
+        <Icon size={18} />{label}{count > 0 && <span className="count">{count}</span>}
+      </a>)}
+    <div className="nav-label">{unitName(true)}</div>
+    <div className={S.plan.weeks.length > 5 ? "units compact" : "units"}>
+      {S.plan.weeks.map(w => {
+        const href = '#/week/' + w.n;
+        const pct = Math.round(weekStats(w).frac * 100);
+        return <a key={w.n} aria-label={`${unitName()} ${w.n} · ${w.title} · ${pct}%`} className="wk" href={href} aria-current={route === href ? 'page' : undefined}
+          title={`${w.title}${isElectiveWeek(w.n) ? ' (Elective)' : ''} · ${pct}%`}>
+          <span className={w.n === cw ? 'number now' : 'number'}>{w.n}{pct === 100 && <Check size={10}/>}</span>
+          <span className="qtext">{w.title}</span>
+        </a>;
+      })}
+    </div>
+    {!!S.plan.links?.length && <details className="materials"><summary className="nav-label">Materials</summary>
+      {S.plan.links?.map((l, i) => {
+        const link = linkHref(l.url, '');
+        return link && <a key={i} href={link.href} target={link.ext ? '_blank' : undefined} rel="noopener"><BookOpen size={18}/>{l.title}</a>;
+      })}
+    </details>}
+  </>);
+  document.getElementById('topbar-due').textContent = due ? `${due} due` : '';
+}
+
+function Progress({ stats }) {
+  const pct = Math.round(stats.frac * 100);
+  return <div className="progress">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="17" />
+      <circle cx="20" cy="20" r="17" pathLength="100" strokeDasharray={pct + ' 100'} />
+    </svg>
+    <div><strong>{pct}%</strong><small>{stats.elTotal ? 'Core progress' : 'Plan progress'}</small></div>
+  </div>;
+}
+
+function Task({ item, parent }) {
+  return <TaskCheck checked={isDone(item.id)} data-item={item.id} aria-label={parent ? undefined : 'Complete ' + item.title}
+    onCheckedChange={checked => {
+      setDone(item.id, checked);
+      if (parent && checked && parent.tasks.every(t => isDone(t.id)) && !isDone(parent.id)) {
+        setDone(parent.id, true);
+        toast('All tasks done — item checked');
+      }
+      render(false);
+    }}>{parent && item.title}</TaskCheck>;
+}
+
+function Overview() {
+  const cw = currentWeek();
   const wk = weekOf(Math.max(1, cw));
-  const nPh = (S.plan.phases || []).length;
-  const todayAct = S.progress.activity[today()] || {};
-  const hrsLabel = ps.elTotal
-    ? `${Number(ps.done.toFixed(2))} of ${Number(ps.total.toFixed(2))} core h${ps.elDone ? ` · +${Math.round(ps.elDone)}h elect.` : ''}`
-    : `${Number(ps.done.toFixed(2))} of ${Number(ps.total.toFixed(2))} h`;
-  let h = `<div class="page-head"><div><div class="over">${esc(when)}</div><h1>${esc(S.plan.title)}</h1><p class="sub">${esc(S.plan.subtitle || '')}</p></div>
-    <div class="big-num"><b>${Math.round(ps.frac * 100)}%</b><span>${esc(hrsLabel)}</span></div></div>`;
-  h += `<h2>Today</h2><div class="group"><div class="stats" style="--n:3">
-      <div class="stat"><b>${due.length + fresh.length}</b><span>questions: ${due.length} due, ${fresh.length} new</span></div>
-      <div class="stat"><b>${streak()} <small>${plural(streak(), 'day', 'days', 'days')}</small></b><span>streak</span></div>
-      <div class="stat"><b>${learned} <small>of ${totalQ}</small></b><span>questions started</span></div></div>
-    <div class="group-foot" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-      ${due.length + fresh.length ? '<a class="btn primary" href="#/review">Start review</a>' : ((todayAct.reviews || 0) ? '<span class="muted">All done for today.</span>' : `<a class="btn tinted" href="#/week/${Math.max(1, cw)}">Open ${esc(unitName(false).toLowerCase())} ${Math.max(1, cw)}</a><span class="faint small">Check off a course or click Check understanding to unlock its cards</span>`)}
-      ${(todayAct.reviews || 0) || (due.length + fresh.length) ? `<span class="faint small">Today: ${todayAct.reviews || 0} ${plural(todayAct.reviews || 0, 'answer', 'answers', 'answers')}, ${Math.round(todayAct.minutes || 0)} min</span>` : ''}</div></div>`;
-  h += `<h2>${esc(unitName(true))}</h2><div class="group" style="padding:20px"><div class="timeline" style="--n:${W}">${S.plan.weeks.map((w) => `<a class="tl ${w.n === cw ? 'now' : ''}" href="#/week/${w.n}" title="${esc(w.title)}${isElectiveWeek(w.n) ? ' (Elective)' : ''}" style="--p:${Math.round(weekStats(w).frac * 100)}%"><i></i>${w.n}</a>`).join('')}</div>`
-    + (nPh ? `<div class="phases" style="--n:${W}">${S.plan.phases.map((p) => `<div class="phase" style="grid-column:${p.weeks[0]} / ${p.weeks[1] + 1}">${esc(p.title)}</div>`).join('')}</div>` : '') + '</div>';
-  const ws = weekStats(wk);
-  const curLabel = isSelfPaced() ? `Current ${unitName(false).toLowerCase()}` : (cw ? 'This week' : 'First week');
-  h += `<h2>${esc(curLabel)}<span class="aside">${esc(wk.title)} · ${Number(ws.done.toFixed(2))} of ${Number(ws.total.toFixed(2))} h</span></h2>
-    <div class="group">${wk.items.map(itemCompact).join('')}<a class="cell" href="#/week/${wk.n}"><span class="grow" style="color:var(--accent)">Open ${esc(unitName(false).toLowerCase())} ${wk.n}</span><span class="right">›</span></a></div>`;
-  const tops = (S.plan.topics || []).filter((t) => S.banks[t.id]);
-  if (tops.length) {
-    const unl = new Set(unlockedTopics());
-    const sorted = [...tops].sort((x, y) => (unl.has(y.id) - unl.has(x.id)));
-    h += `<h2>Topics<span class="aside"><a href="#/topics">All ${tops.length}</a></span></h2><div class="tiles">${sorted.slice(0, 6).map(topicTile).join('')}</div>`;
+  const ps = planStats();
+  const W = S.plan.weeks.length;
+  const end = S.plan.end || addDays(S.plan.start, W * 7 - 1);
+  const when = isSelfPaced() ? 'Self-paced' : cw === 0 ? 'Starts ' + fmtDate(S.plan.start)
+    : today() > end ? 'Plan finished'
+    : `Day ${diffDays(today(), S.plan.start) + 1} of ${diffDays(end, S.plan.start) + 1}`;
+  const { due, fresh } = dailyQueue();
+  const count = due.length + fresh.length;
+  const learned = Object.keys(S.progress.srs).filter(k => S.qmap[k]).length;
+  const days = streak();
+  const nextDue = Object.keys(S.qmap).map(id => S.progress.srs[id]?.due).filter(Boolean).sort()[0];
+  const tops = (S.plan.topics || []).filter(t => S.banks[t.id]);
+  const unlocked = new Set(unlockedTopics());
+  const href = '#/week/' + wk.n;
+  const started = wk.items.some(it => itemFrac(it) > 0);
+  const next = requiredItems(wk).find(it => itemFrac(it) < 1);
+  return <>
+    <div className="page-title"><h1>Overview</h1><span><CalendarDays size={16}/>
+      {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}</span></div>
+    <section className={S.plan.title.length > 32 ? "hero long" : "hero"}>
+      <div className="eyebrow">{when} <span>·</span> {unitName()} {wk.n} of {W}</div>
+      <h2>{S.plan.title}</h2>
+      {S.plan.subtitle && <p>{S.plan.subtitle}</p>}
+      <ExpandingArrowButton href={next ? href + '?item=' + next.id : href}>{weekStats(wk).frac >= 1 ? 'Revisit' : started ? 'Continue' : 'Start'} {unitName().toLowerCase()}</ExpandingArrowButton>
+    </section>
+    <section className="metrics group" aria-label="Study stats">
+      <Progress stats={ps}/>
+      <div><Clock3/><div><strong>{duration(ps.total - ps.done)}</strong><small>{ps.elTotal ? 'Core time left' : 'Time left'}</small></div></div>
+      <div><Flame/><div><strong>{days} {days === 1 ? 'day' : 'days'}</strong><small>Study streak</small></div></div>
+      <div><ListChecks/><div><strong>{learned} <em>/ {Object.keys(S.qmap).length}</em></strong><small>Questions started</small></div></div>
+    </section>
+    <div className="dashboard">
+      <section>
+        <h2>{!cw ? 'First' : 'Current'} {unitName().toLowerCase()} <a href={href}>Open <ArrowUpRight size={15}/></a></h2>
+        <div className="group">
+          <a className="module-head" href={href}><span>{wk.title}</span><small>{duration(weekStats(wk).total)}</small></a>
+          {wk.items.map(it => {
+            const Icon = kindIcons[it.kind] || BookOpen;
+            const quiz = itemQuizStats(it);
+            return <div className={'assignment' + (isDone(it.id) ? ' done' : '')} key={it.id}>
+              <Task item={it}/>
+              <a href={href + '?item=' + it.id}>
+                <span>{it.title}</span>
+                <small><Icon size={14}/>{KIND[it.kind]} · {duration(it.hours)}{it.optional && ' · Optional'}
+                  {quiz.due ? ' · ' + quiz.due + ' due' : quiz.seen ? ` · ${quiz.seen}/${quiz.total} checked` : ''}</small>
+              </a>
+              <ChevronRight size={16}/>
+            </div>;
+          })}
+        </div>
+      </section>
+      <section>
+        <h2>Daily review</h2>
+        <div className="group review-card">
+          <span className="deck"><Layers size={25}/></span>
+          <strong>{count ? count + (count === 1 ? ' question ready' : ' questions ready') : nextDue ? 'All done for today' : 'No cards queued'}</strong>
+          <p>{count ? `${due.length} due · ${fresh.length} new` : nextDue ? 'Next review · ' + fmtDate(nextDue) : newQuota() ? 'Complete an assignment or take a quiz to start.' : 'Daily limit reached for new questions.'}</p>
+          <a className="btn primary" href={count ? '#/review' : nextDue ? '#/stats' : href}>
+            {count ? 'Start review' : nextDue ? 'View stats' : 'Open ' + unitName().toLowerCase()} <ArrowRight size={17}/>
+          </a>
+        </div>
+      </section>
+    </div>
+    {(W > 1 || !!S.plan.phases?.length) && <>
+      <h2>{unitName(true)} <small>{ps.coreDoneMods} of {ps.coreTotalMods} {ps.elTotal ? 'core ' : ''}done
+        {!!ps.elTotal && ` · ${ps.elDoneMods} of ${ps.elTotalMods} electives done`}</small></h2>
+      <div className="group roadmap" style={{'--n': W}}>
+        <div className="timeline">{S.plan.weeks.map(w =>
+          <a key={w.n} className={w.n === cw ? 'tl now' : 'tl'} href={'#/week/' + w.n}
+            title={w.title + (isElectiveWeek(w.n) ? ' (Elective)' : '')} style={{'--p': weekStats(w).frac * 100 + '%'}}><i/>{w.n}</a>)}</div>
+        <div className="phases">{S.plan.phases?.map(p =>
+          <div key={p.id} className="phase" style={{gridColumn: p.weeks[0] + ' / ' + (p.weeks[1] + 1)}}>{p.title}</div>)}</div>
+      </div>
+    </>}
+    {tops.length > 0 && <>
+      <h2>Topics <a href="#/topics">View all <ArrowRight size={15}/></a></h2>
+      <div className="tiles" dangerouslySetInnerHTML={{__html: tops.sort((a, b) => unlocked.has(b.id) - unlocked.has(a.id)).slice(0, 6).map(topicTile).join('')}}/>
+    </>}
+    {S.plan.algo && <Algorithms/>}
+  </>;
+}
+
+function Algorithms() {
+  const a = S.plan.algo;
+  const progress = S.progress.algo;
+  function adjust(d) {
+    progress.solved = Math.max(0, progress.solved + d);
+    if (d > 0) {
+      const last = progress.log.at(-1);
+      if (last?.at === today()) last.n++; else progress.log.push({ at: today(), n: 1 });
+      act('items');
+    }
+    save(); render(false);
   }
-  h += algoCard();
-  return h;
-}
-function itemCompact(it) {
-  const done = isDone(it.id);
-  const isCourse = it.kind === 'course' || it.kind === 'reading';
-  const st = isCourse ? itemQuizStats(it) : null;
-  const quizTag = st && st.total
-    ? (st.due ? ` · <span style="color:var(--accent);font-weight:500">${st.due} due</span>` : (st.seen ? ` · ${st.seen}/${st.total} checked` : ''))
-    : '';
-  return `<label class="cell ${done ? 'done' : ''}" style="cursor:pointer"><input type="checkbox" class="check" data-item="${esc(it.id)}" ${done ? 'checked' : ''}>
-    <span class="grow"><span class="title">${esc(it.title)}</span></span><span class="right">${it.optional ? 'Optional · ' : ''}${KIND[it.kind] || ''}${it.hours ? ` · ${it.hours} h` : ''}${quizTag}</span></label>`;
-}
-function algoCard() {
-  const a = S.plan.algo; if (!a) return '';
-  const n = S.progress.algo.solved || 0;
-  return `<h2>${esc(a.label || 'Algorithms')}</h2><div class="group"><div class="cell"><div class="grow"><div class="bar"><i style="width:${Math.min(100, (n / a.target) * 100)}%"></i></div><div class="meta" style="margin-top:8px">${n} of ${a.target} problems</div></div>
-    <div class="counter"><button data-algo="-1" aria-label="Minus one">−</button><b>${n}</b><button data-algo="1" aria-label="Plus one">+</button></div></div></div>`;
+  return <>
+    <h2>{a.label || 'Algorithms'}</h2>
+    <div className="group cell">
+      <div className="grow"><div className="bar"><i style={{width: Math.min(100, progress.solved / a.target * 100) + '%'}}/></div>
+        <div className="meta">{progress.solved} of {a.target} problems</div></div>
+      <div className="counter"><button onClick={() => adjust(-1)} aria-label="Minus one">−</button>
+        <b>{progress.solved}</b><button onClick={() => adjust(1)} aria-label="Plus one">+</button></div>
+    </div>
+  </>;
 }
 function topicTile(t) {
   const st = topicStats(t.id);
@@ -506,65 +604,126 @@ function mastery(st) {
   return `<div class="mastery"><i style="width:${p(st.mastered)}%;background:var(--accent)"></i><i style="width:${p(st.learning)}%;background:color-mix(in oklab, var(--accent) 40%, transparent)"></i></div>`;
 }
 
-function viewWeek(n) {
-  const w = weekOf(n); if (!w) return `<p class="muted">No ${esc(unitName(false).toLowerCase())} ${n}</p>`;
-  const ph = phaseOf(n); const st = weekStats(w); const cw = currentWeek();
-  const dateBit = !isSelfPaced() && w.start ? ` · from ${fmtDate(w.start)}` : '';
-  let h = `<div class="page-head"><div><div class="over">${esc(unitName(false))} ${n}${n === cw ? ' · current' : ''}${dateBit}${ph ? ` · ${esc(ph.title)}` : ''}</div><h1>${esc(w.title)}</h1>${w.goal ? `<p class="sub">${esc(w.goal)}</p>` : ''}</div>
-    <div class="big-num"><b>${Math.round(st.frac * 100)}%</b><span>${Number(st.done.toFixed(2))} of ${Number(st.total.toFixed(2))} h</span></div></div>`;
-  h += `<div class="group" style="margin-top:32px">${w.items.map(itemFull).join('')}</div>`;
-  h += `<div class="actions" style="justify-content:space-between">${n > 1 ? `<a class="btn plain" href="#/week/${n - 1}">‹ ${esc(unitName(false))} ${n - 1}</a>` : '<span></span>'}${n < S.plan.weeks.length ? `<a class="btn plain" href="#/week/${n + 1}">${esc(unitName(false))} ${n + 1} ›</a>` : ''}</div>`;
-  return h;
+function Week({ n }) {
+  const w = weekOf(n);
+  const { item, tab } = qs();
+  useLayoutEffect(() => {
+    if (item) document.getElementById('item-' + item)?.scrollIntoView({ block: 'start' });
+    else window.scrollTo({ top: 0 });
+  }, [item]);
+  if (!w) return <p className="muted">No {unitName().toLowerCase()} {n}</p>;
+  const ph = phaseOf(n);
+  const st = weekStats(w);
+  const pct = Math.round(st.frac * 100);
+  const next = requiredItems(w).find(it => itemFrac(it) < 1);
+  const base = '#/week/' + n;
+  return <>
+    <header className="week-nav">
+      <a className="back" href="#/"><ArrowLeft size={16}/>Overview</a>
+      <div>
+        {n > 1 && <a href={'#/week/' + (n - 1)} aria-label={'Previous ' + unitName()}><ChevronLeft size={18}/></a>}
+        <span>{unitName()} {n} / {S.plan.weeks.length}</span>
+        {n < S.plan.weeks.length && <a href={'#/week/' + (n + 1)} aria-label={'Next ' + unitName()}><ChevronRight size={18}/></a>}
+      </div>
+    </header>
+    <div className="week-head">
+      <div className="eyebrow">{unitName()} {n}{!isSelfPaced() && w.start && ' · ' + fmtDate(w.start)}
+        {ph && ' · ' + ph.title}</div>
+      <h1>{w.title}</h1>{w.goal && <p className="sub">{w.goal}</p>}
+      <div className="week-progress">
+        <div className="bar"><i style={{width: pct + '%'}}/></div>
+        <b>{pct}%</b><span>{duration(st.done)} of {duration(st.total)}</span>
+      </div>
+    </div>
+    <h2>Assignments <small>{w.items.filter(it => itemFrac(it) >= 1).length} of {w.items.length} done</small></h2>
+    {w.items.map(it => {
+      const Icon = kindIcons[it.kind] || BookOpen;
+      const expanded = item === it.id;
+      const questions = itemQids(it).length;
+      return <section className="group lesson" id={'item-' + it.id} key={it.id}>
+        <div className="lesson-row">
+          <Task item={it}/>
+          <a href={expanded ? base : base + '?item=' + it.id} aria-expanded={expanded}>
+            <span className={'kind ' + it.kind}><Icon size={20}/></span>
+            <span className="lesson-label">
+              <strong>{it.title}</strong>
+              <small>{KIND[it.kind]} · {duration(it.hours)}{it.optional && ' · Optional'}
+                {!!it.tasks?.length && ` · ${it.tasks.filter(t => isDone(t.id)).length}/${it.tasks.length} tasks`}
+                {questions > 0 && ` · ${questions} ${questions === 1 ? 'question' : 'questions'}`}</small>
+            </span>
+            {!item && it === next && <span className="start">{itemFrac(it) ? 'Continue' : 'Start'} <ArrowRight size={15}/></span>}
+            <ChevronDown className="chevron" size={18}/>
+          </a>
+        </div>
+        {expanded && <Assignment it={it} tab={tab}/>}
+      </section>;
+    })}
+  </>;
 }
-function itemFull(it) {
-  const done = isDone(it.id);
-  const title = /^https?:\/\//i.test(it.url) ? `<a class="item-title" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : `<span class="item-title">${esc(it.title)}</span>`;
-  const meta = [it.optional ? 'Optional' : '', KIND[it.kind], it.hours ? `${it.hours} h` : '', it.meta || ''].filter(Boolean).join(' · ');
-  let more = '';
-  const kv = [];
-  if (it.watch) kv.push(['Watch', esc(it.watch)]);
-  if (it.why) kv.push(['Why', inline(it.why)]);
-  if (it.alternatives?.length) kv.push(['Instead', `<ul>${it.alternatives.map((a) => `<li>${/^https?:\/\//i.test(a.url) ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>` : esc(a.title)}${a.why ? ` <span class="muted">— ${esc(a.why)}</span>` : ''}</li>`).join('')}</ul>`]);
-  const tl = (it.topics || []).filter((t) => S.topics[t]);
-  if (tl.length) kv.push(['Questions', `<span class="topic-links">${tl.map((t) => `<a href="#/topic/${t}"><span class="dot" style="--c:${tcolor(S.topics[t].color)}"></span>${esc(S.topics[t].title)}</a>`).join('')}</span>`]);
-  const note = S.progress.notes[it.id] || '';
-  more = `<details class="more"${note ? ' open' : ''}><summary>Details</summary><dl class="kv">${kv.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}<dt>Notes</dt><dd><textarea class="note" data-note="${esc(it.id)}" placeholder="Empty">${esc(note)}</textarea></dd></dl></details>`;
-  const tasks = it.tasks?.length ? `<ul class="tasks">${it.tasks.map((t) => `<li><label><input type="checkbox" class="check sm" data-item="${esc(t.id)}" data-parent="${esc(it.id)}" ${isDone(t.id) ? 'checked' : ''}><span class="${isDone(t.id) ? 'done-t' : ''}">${esc(t.title)}</span></label></li>`).join('')}</ul>` : '';
-  const how = it.how ? `<div class="md small" style="margin-top:8px;color:var(--text)">${md(it.how)}</div>` : '';
-  const links = (it.links || []).map((l) => { const li = linkHref(l.url, ''); if (!li) return ''; return `<a class="btn small plain" href="${esc(li.href)}"${li.ext ? ' target="_blank" rel="noopener"' : ''}>${esc(l.title)}${li.ext ? ' ↗' : ''}</a>`; });
-  let acts = '';
-  const isCourse = it.kind === 'course' || it.kind === 'reading';
-  const qids = itemQids(it);
-  if (isCourse && qids.length) {
-    const st = itemQuizStats(it);
-    const btns = [];
-    if (st.due > 0) {
-      btns.push(`<a class="btn small primary" href="#/quiz?item=${esc(it.id)}&mode=due">Review · ${st.due} due</a>`);
-      if (st.new > 0) btns.push(`<a class="btn small tinted" href="#/quiz?item=${esc(it.id)}&mode=check">Check ${st.new} left</a>`);
-    } else if (st.new > 0) {
-      btns.push(`<a class="btn small tinted" href="#/quiz?item=${esc(it.id)}&mode=check">${st.seen ? `Continue check · ${st.seen}/${st.total}` : `Check understanding · ${st.total} ${plural(st.total, 'question', 'questions', 'questions')}`}</a>`);
-    } else {
-      btns.push(`<a class="btn small" href="#/quiz?item=${esc(it.id)}&mode=cram">Practice again · ${st.total}/${st.total}</a>`);
-    }
-    const statusParts = [];
-    if (st.seen > 0) {
-      if (st.mastered === st.total) statusParts.push('All mastered');
-      else statusParts.push(`${st.seen}/${st.total} checked${st.mastered ? ` · ${st.mastered} mastered` : ''}`);
-      if (st.due === 0 && st.nextDue) statusParts.push(`next ${fmtDate(st.nextDue)}`);
-    }
-    const statusHtml = statusParts.length ? `<span class="faint small tnum">${statusParts.join(' · ')}</span>` : '';
-    acts = `<div class="actions" style="margin-top:10px">${btns.join('')}${statusHtml}${links.join('')}</div>`;
-  } else {
-    const qbtns = qids.map((q) => {
-      const full = S.qmap[q].q.q.replace(/```[\s\S]*?```/g, '').replace(/[`*]/g, '').split(/[.:?]/)[0].trim();
-      const short = full.length <= 44 ? full : `${full.slice(0, 44).replace(/\s+\S*$/, '')}…`;
-      return `<a class="btn small tinted" href="#/quiz?q=${q}" title="${esc(S.qmap[q].q.q.slice(0, 200))}">${esc(short)}</a>`;
-    });
-    acts = qbtns.length || links.length ? `<div class="actions" style="margin-top:10px">${qbtns.length ? '<span class="faint small">Practice here:</span>' : ''}${qbtns.join('')}${links.join('')}</div>` : '';
+
+function Assignment({ it, tab }) {
+  const task = <>
+    {it.warning && <p className="small warn">{it.warning}</p>}
+    {it.watch && <p><b>Watch </b>{it.watch}</p>}
+    {it.how && <div className="md" dangerouslySetInnerHTML={{__html: md(it.how, { brief: true })}}/>}
+    <div className="actions">
+      {/^https?:\/\//i.test(it.url) && <a className="btn primary" href={it.url} target="_blank" rel="noopener">
+        {it.kind === 'course' ? 'Open course' : 'Open resource'} <ArrowUpRight size={16}/></a>}
+      {it.links?.map((l, i) => {
+        const link = linkHref(l.url, '');
+        return link && <a key={i} className="btn tinted" href={link.href} target={link.ext ? '_blank' : undefined} rel="noopener">{l.title}</a>;
+      })}
+    </div>
+    {(it.why || it.meta) && <details className="more">
+      <summary>Background</summary>
+      {it.why && <p className="muted" dangerouslySetInnerHTML={{__html: inline(it.why)}}/>}
+      {it.meta && <p className="small muted">{it.meta}</p>}
+    </details>}
+    {!!it.alternatives?.length && <details className="more"><summary>Alternatives</summary><ul>
+      {it.alternatives.map((a, i) => <li key={i}>{/^https?:\/\//i.test(a.url)
+        ? <a href={a.url} target="_blank" rel="noopener">{a.title}</a> : a.title}
+        {a.why && <span className="muted"> — {a.why}</span>}</li>)}
+    </ul></details>}
+  </>;
+  const panels = [];
+  if (it.how || it.watch || it.url || it.meta || it.why || it.warning || it.links?.length || it.alternatives?.length) {
+    panels.push({key: 'task', label: 'Instructions', content: task});
   }
-  return `<div class="cell top ${done ? 'done' : ''}"><input type="checkbox" class="check" data-item="${esc(it.id)}" ${done ? 'checked' : ''} aria-label="Done" style="margin-top:1px">
-    <div class="grow">${title}<div class="meta">${esc(meta)}</div>
-    ${it.warning ? `<div class="small warn" style="margin-top:6px">${esc(it.warning)}</div>` : ''}${how}${acts}${tasks}${more}</div></div>`;
+  if (it.tasks?.length) panels.push({key: 'tasks', label: 'Checklist', content:
+    <ul className="tasks">{it.tasks.map(t => <li key={t.id}><Task item={t} parent={it}/></li>)}</ul>});
+  if (itemQids(it).length || it.topics?.length) panels.push({key: 'quiz', label: 'Quiz', content: <ItemQuiz it={it}/>});
+  panels.push({key: 'notes', label: 'Notes', content:
+    <textarea aria-label={'Notes for ' + it.title} placeholder="Write a note…" className="note"
+      data-note={it.id} defaultValue={S.progress.notes[it.id] || ''} onChange={event => {
+        const value = event.target.value;
+        if (value) S.progress.notes[it.id] = value; else delete S.progress.notes[it.id];
+        save();
+      }}/>});
+  return <Tabs key={tab} panels={panels} initial={panels.some(p => p.key === tab) ? tab : panels[0].key}/>;
+}
+
+function ItemQuiz({ it }) {
+  const st = itemQuizStats(it);
+  const url = '#/quiz?item=' + it.id;
+  return <>
+    {st.total > 0 && <>
+      <div className="actions">
+        {st.due > 0 && <a className="btn primary" href={url + '&mode=due'}>Review {st.due} due</a>}
+        {st.new > 0 && <a className={st.due ? 'btn tinted' : 'btn primary'} href={url + '&mode=check'}>
+          {st.seen ? 'Continue quiz' : 'Start quiz'}</a>}
+        {!st.due && !st.new && <a className="btn primary" href={url + '&mode=cram'}>Practice again</a>}
+        <span className="muted small">{st.seen}/{st.total} checked{st.mastered > 0 && ` · ${st.mastered} mastered`}
+          {!st.due && st.nextDue && ' · Next review ' + fmtDate(st.nextDue)}</span>
+      </div>
+      <details className="more"><summary>Choose a question</summary>
+        {itemQids(it).map((id, i) => <a className="question-link" key={id} href={url + '&q=' + id}>
+          <span>{i + 1}</span>{S.qmap[id].q.q.replace(/```[\s\S]*?```/g, '[code]').replace(/[`*]/g, '')}
+        </a>)}
+      </details>
+    </>}
+    <div className="topic-links">{it.topics?.filter(id => S.topics[id]).map(id =>
+      <a key={id} href={'#/topic/' + id}><span className="dot" style={{'--c': tcolor(S.topics[id].color)}}/>{S.topics[id].title}</a>)}</div>
+  </>;
 }
 
 function viewTopics() {
@@ -572,7 +731,7 @@ function viewTopics() {
   const unl = new Set(unlockedTopics());
   const ready = tops.filter((t) => S.banks[t.id]); const missing = tops.filter((t) => !S.banks[t.id]);
   let h = `<div class="over">${ready.length} ${plural(ready.length, 'topic', 'topics', 'topics')} · ${Object.keys(S.qmap).length} questions</div><h1>Topics</h1>
-    <p class="sub">New questions in the daily queue come from topics that have already started in the plan, in priority order.</p>
+    <p class="sub">Complete an assignment to unlock its questions for daily review. You can practice any topic here.</p>
     <div class="legend"><span><i style="background:var(--accent)"></i>mastered</span><span><i style="background:color-mix(in oklab, var(--accent) 40%, transparent)"></i>learning</span><span><i style="background:var(--fill)"></i>new</span></div>`;
   h += `<div class="tiles" style="margin-top:24px">${[...ready].sort((x, y) => (unl.has(y.id) - unl.has(x.id))).map(topicTile).join('')}</div>`;
   if (missing.length) h += `<p class="muted small" style="margin-top:24px">No questions yet: ${missing.map((t) => esc(t.title)).join(', ')}. Ask your agent to add questions with the study-site skill.</p>`;
@@ -615,10 +774,10 @@ function buildSession(key, p) {
   let queue = [], title = 'Review', back = '#/', itemId = null;
   const cram = p.mode === 'cram';
   if (p.q) { queue = [p.q]; title = 'One question'; back = S.qmap[p.q] ? `#/topic/${S.qmap[p.q].topic}` : '#/'; }
-  else if (p.item && S.itemMap[p.item]) {
-    const { it, week } = S.itemMap[p.item];
+  else if (p.item && S.itemMap[p.item]?.it) {
+    const { it } = S.itemMap[p.item];
     const ids = itemQids(it);
-    itemId = it.id; back = `#/week/${week.n}`; title = it.title;
+    itemId = it.id; title = it.title;
     if (p.mode === 'due' || p.mode === 'review') queue = ids.filter(isDue);
     else if (p.mode === 'cram') queue = shuffle(ids.slice());
     else {
@@ -636,6 +795,10 @@ function buildSession(key, p) {
     else if (p.mode === 'popular') queue = shuffle(ids.filter((id) => S.qmap[id].q.freq === 3));
     else queue = shuffle(ids.slice());
   } else { const { due, fresh } = dailyQueue(); queue = [...due, ...fresh]; title = 'Review'; }
+  const origin = p.item && S.itemMap[p.item];
+  if (origin?.it && (!p.q || itemQids(origin.it).includes(p.q))) {
+    back = `#/week/${origin.week.n}?item=${origin.it.id}&tab=quiz`;
+  }
   return { key, queue, idx: 0, title, back, itemId, cram, stats: { done: 0, correct: 0, again: 0 }, started: Date.now(), cur: null };
 }
 function viewQuiz() {
@@ -651,7 +814,7 @@ function renderSession() {
     const mins = Math.max(1, Math.round((Date.now() - s.started) / 60000));
     const acc = s.stats.done ? Math.round((s.stats.correct / s.stats.done) * 100) : 0;
     const markBtn = s.itemId && !isDone(s.itemId)
-      ? `<button class="btn primary" data-mark-item="${esc(s.itemId)}">Mark course done</button>`
+      ? `<button class="btn primary" data-mark-item="${esc(s.itemId)}">Mark item done</button>`
       : '';
     return `<div class="quiz done-screen"><h1>Done</h1><p class="sub" style="margin:0 auto 28px">${s.itemId ? `${esc(s.title)} · ` : ''}${s.stats.done} ${plural(s.stats.done, 'answer', 'answers', 'answers')} · ${acc}% without Again · ${mins} min</p>
       <div class="actions" style="justify-content:center">${markBtn}<a class="btn ${markBtn ? '' : 'primary'}" href="${s.back}">Back</a>${s.itemId ? '' : '<a class="btn tinted" href="#/review" data-restart>Review more</a>'}</div></div>`;
@@ -684,7 +847,7 @@ function renderSession() {
     if (c.phase === 'ask' && multi) h += `<div class="actions"><button class="btn primary" data-check ${c.sel.size ? '' : 'disabled'}>Check</button><span class="faint small">Select all that apply</span></div>`;
     if (c.phase === 'revealed') {
       h += `<div class="reveal"><div><div class="verdict ${c.correct ? 'ok' : 'bad'}">${c.correct ? 'Correct' : 'Incorrect'}</div><div class="md" style="margin-top:8px">${md(q.explanation)}</div></div>
-        ${c.correct ? gradeButtons(['hard', 'good', 'easy'], 'good') : '<div><button class="btn primary" data-grade="again">Next</button><span class="faint small" style="margin-left:12px">This question comes back in a few cards</span></div>'}</div>`;
+        ${c.correct ? gradeButtons(['hard', 'good', 'easy'], 'good') : '<div><button class="btn primary" data-grade="again">Next</button><span class="faint small" style="margin-left:12px">You’ll retry this question</span></div>'}</div>`;
     }
   } else if (c.phase === 'ask') {
     const autoCtl = S.grader?.available
@@ -697,7 +860,7 @@ function renderSession() {
   } else {
     const fbAll = S.feedback[qid]; const hist = S.answers[qid] || [];
     const prevAns = c.savedAt ? hist.find((x) => x.at === c.savedAt) : (hist.length ? hist[hist.length - 1] : null);
-    const fb = fbAll && prevAns && fbAll.forAt === prevAns.at ? fbAll : null;
+    const fb = fbAll && prevAns && prevAns.text === c.text && fbAll.forAt === prevAns.at ? fbAll : null;
     const isGrading = S.grading.has(qid);
     const ratio = q.keyPoints.length ? c.points.size / q.keyPoints.length : 0;
     const sug = fb
@@ -721,7 +884,7 @@ function renderSession() {
 function freqPill() { return ''; }
 function gradeButtons(list, suggest) {
   const s = S.progress.srs[S.session.cur.qid] || { ease: 2.5, interval: 0, reps: 0 };
-  const hint = (g) => (g === 'again' ? 'now' : `${previewInterval(s, g)} d`);
+  const hint = (g) => S.session.cram && s.due > today() ? 'unchanged' : (g === 'again' ? 'now' : `${previewInterval(s, g)} d`);
   return `<div class="grades ${list.length === 3 ? 'three' : ''}">${list.map((g) => `<button class="grade ${g === suggest ? 'suggest' : ''} ${g === 'again' ? 'again' : ''}" data-grade="${g}">${GRADE_LABEL[g]}<small>${hint(g)}</small></button>`).join('')}</div>`;
 }
 function previewInterval(s, g) {
@@ -757,13 +920,17 @@ async function reveal() {
   }
 }
 async function grade(g) {
-  const s = S.session; const c = s.cur; const q = S.qmap[c.qid].q;
-  if (c.phase !== 'revealed') return;
+  const s = S.session;
+  const c = s?.cur;
+  if (c?.phase !== 'revealed' || c.submitting) return;
+  c.submitting = true;
+  const q = S.qmap[c.qid].q;
   if (q.type === 'mcq' && !c.correct) g = 'again';
   schedule(c.qid, g, { cram: s.cram });
   if (q.type === 'open' && c.text) await postAnswer(c.qid, c.text, g, [...c.points], c.savedAt || null);
+  if (S.session !== s) return;
   s.stats.done++; if (g === 'again') s.stats.again++; else s.stats.correct++;
-  if (g === 'again' && s.queue.length > 1) s.queue.splice(Math.min(s.idx + 4, s.queue.length), 0, c.qid);
+  if (g === 'again') s.queue.splice(Math.min(s.idx + 4, s.queue.length), 0, c.qid);
   s.idx++; s.cur = null;
   renderNav(); rerenderQuiz(); window.scrollTo({ top: 0 });
 }
@@ -776,7 +943,7 @@ function viewReview() {
     const todayAct = S.progress.activity[today()] || {};
     const week = forecast(7).reduce((a, f) => a + f.n, 0);
     if (!todayAct.reviews && !week) {
-      return `<div class="quiz done-screen"><h1>No cards queued yet</h1><p class="sub" style="margin:0 auto 28px">Check off a course or click <b>Check understanding</b> on any course card to start its spaced-repetition questions.</p>
+      return `<div class="quiz done-screen"><h1>No cards queued yet</h1><p class="sub" style="margin:0 auto 28px">${newQuota() ? 'Complete an assignment or start a quiz to unlock review.' : 'Daily limit reached for new questions.'}</p>
         <div class="actions" style="justify-content:center"><a class="btn primary" href="#/week/${cw}">Open ${esc(unitName(false))} ${cw}</a><a class="btn tinted" href="#/topics">Browse topics</a></div></div>`;
     }
     return `<div class="quiz done-screen"><h1>All done for today</h1><p class="sub" style="margin:0 auto 28px">New today: ${newToday()} of ${S.progress.settings.dailyNew}. Due this week: ${week}.</p>
@@ -882,12 +1049,12 @@ async function viewDoc() {
 }
 
 /* ---------------------------------------------------------------- router & events */
-async function render() {
+async function render(scroll = true) {
   const h = location.hash || '#/';
   const route = h.split('?')[0];
   let html;
-  if (route === '#/' || route === '#') html = viewHome();
-  else if (route.startsWith('#/week/')) html = viewWeek(parseInt(route.slice(7), 10));
+  if (route === '#/' || route === '#') planRoot.render(<Overview/>);
+  else if (route.startsWith('#/week/')) planRoot.render(<Week key={route} n={parseInt(route.slice(7), 10)}/>);
   else if (route === '#/topics') html = viewTopics();
   else if (route.startsWith('#/topic/')) html = viewTopic(decodeURIComponent(route.slice(8)));
   else if (route === '#/quiz') html = viewQuiz();
@@ -898,30 +1065,16 @@ async function render() {
   else if (route === '#/doc') html = await viewDoc();
   else html = '<p class="muted">Page not found</p>';
   if (!route.startsWith('#/quiz') && route !== '#/review') S.session = null;
-  app.innerHTML = html;
-  renderNav(); bindView();
-  document.getElementById('sidebar').classList.remove('open');
-  if (!route.startsWith('#/quiz') && route !== '#/review') window.scrollTo({ top: 0 });
+  if (html !== undefined) {
+    planRoot.render(null);
+    app.innerHTML = html;
+    bindView();
+  } else app.replaceChildren();
+  renderNav();
+  showMenu(false);
+  if (scroll && !route.startsWith('#/week/')) window.scrollTo({ top: 0 });
 }
 function bindView() {
-  app.querySelectorAll('[data-item]').forEach((el) => el.addEventListener('change', () => {
-    setDone(el.dataset.item, el.checked);
-    const parent = el.dataset.parent;
-    if (parent && el.checked) {
-      const it = S.plan.weeks.flatMap((w) => w.items).find((x) => x.id === parent);
-      if (it && it.tasks.every((t) => isDone(t.id)) && !isDone(parent)) { setDone(parent, true); toast('All tasks done — item checked'); }
-    }
-    render();
-  }));
-  app.querySelectorAll('[data-note]').forEach((el) => el.addEventListener('input', () => {
-    const v = el.value; if (v) S.progress.notes[el.dataset.note] = v; else delete S.progress.notes[el.dataset.note]; save();
-  }));
-  app.querySelectorAll('[data-algo]').forEach((el) => el.addEventListener('click', () => {
-    const d = +el.dataset.algo; const a = S.progress.algo;
-    a.solved = Math.max(0, (a.solved || 0) + d);
-    if (d > 0) { const last = a.log[a.log.length - 1]; if (last && last.at === today()) last.n++; else a.log.push({ at: today(), n: 1 }); act('items'); }
-    save(); render();
-  }));
   app.querySelectorAll('[data-opt]').forEach((el) => el.addEventListener('click', () => pickOption(+el.dataset.opt)));
   app.querySelector('[data-check]')?.addEventListener('click', checkMcq);
   app.querySelector('[data-reveal]')?.addEventListener('click', reveal);
@@ -940,14 +1093,14 @@ function bindView() {
   app.querySelector('[data-mark-item]')?.addEventListener('click', (e) => {
     const id = e.currentTarget.dataset.markItem;
     setDone(id, true);
-    toast('Course marked done');
+    toast('Item marked done');
     location.hash = S.session?.back || '#/';
   });
   app.querySelector('[data-restart]')?.addEventListener('click', (e) => {
     S.session = null;
     if ((location.hash || '#/') === '#/review') { e.preventDefault(); render(); }
   });
-  app.querySelector('[data-setting="dailyNew"]')?.addEventListener('change', (e) => { S.progress.settings.dailyNew = Math.max(0, parseInt(e.target.value, 10) || 0); save(); toast('Saved'); });
+  app.querySelector('[data-setting="dailyNew"]')?.addEventListener('change', (e) => { S.progress.settings.dailyNew = Math.min(200, Math.max(0, parseInt(e.target.value, 10) || 0)); e.target.value = S.progress.settings.dailyNew; save(); toast('Saved'); });
   app.querySelectorAll('[data-theme-mode]').forEach((b) => b.addEventListener('click', () => applyTheme(b.dataset.themeMode)));
   app.querySelector('[data-export]')?.addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(S.progress, null, 1)], { type: 'application/json' });
@@ -971,13 +1124,14 @@ function applyTheme(mode) {
   root.dataset.themeMode = mode;
   root.dataset.theme = mode === 'dark' || (mode === 'system' && darkMQ.matches) ? 'dark' : 'light';
   try { localStorage.setItem('study-theme', mode); } catch (e) { /* */ }
-  document.querySelectorAll('[data-theme-mode]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.themeMode === mode)));
+  document.querySelectorAll('button[data-theme-mode]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.themeMode === mode)));
   const mob = document.getElementById('theme-toggle-mobile');
   if (mob) mob.textContent = root.dataset.theme === 'dark' ? '☾' : '☀';
 }
 function toggleTheme() { applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); }
 darkMQ.addEventListener('change', () => { if (themeMode() === 'system') applyTheme('system'); });
 document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && sidebar.classList.contains('open')) { showMenu(false); return; }
   const inField = /^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement?.tagName);
   const route = (location.hash || '#/').split('?')[0];
   const quiz = (route === '#/quiz' || route === '#/review') && S.session?.cur;
@@ -1003,8 +1157,18 @@ document.addEventListener('keydown', (e) => {
 document.querySelectorAll('.sidebar [data-theme-mode]').forEach((b) => b.addEventListener('click', () => applyTheme(b.dataset.themeMode)));
 document.getElementById('theme-toggle-mobile').addEventListener('click', toggleTheme);
 applyTheme(themeMode());
-document.getElementById('menu-toggle').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
-window.addEventListener('hashchange', render);
+const menu = document.getElementById('menu-toggle');
+const sidebar = document.getElementById('sidebar');
+function showMenu(open) {
+  sidebar.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+  if (open) sidebar.querySelector('a').focus();
+  else if (sidebar.contains(document.activeElement) && menu.offsetWidth) menu.focus();
+}
+menu.addEventListener('click', () => showMenu(true));
+document.querySelector('.dismiss').addEventListener('click', () => showMenu(false));
+sidebar.addEventListener('click', e => { if (e.target.closest('a')) showMenu(false); });
+window.addEventListener('hashchange', () => render());
 // The agent writes feedback (and the server may get answers from another tab): refresh them when the tab regains focus.
 document.addEventListener('visibilitychange', async () => {
   if (document.visibilityState !== 'visible' || !S.plan) return;
@@ -1024,10 +1188,6 @@ document.addEventListener('visibilitychange', async () => {
   try {
     await load();
     document.title = S.plan.title;
-    document.getElementById('brand-title').textContent = S.plan.title;
-    document.getElementById('brand-sub').textContent = isSelfPaced() || !S.plan.start
-      ? `Self-paced · ${S.plan.weeks.length} ${unitName(true).toLowerCase()}`
-      : `${fmtDate(S.plan.start)} — ${fmtDate(S.plan.end || addDays(S.plan.start, S.plan.weeks.length * 7 - 1))}`;
     document.getElementById('topbar-title').textContent = S.plan.title;
     setSave(S.online ? 'Saved' : 'Server offline', !S.online);
     await render();
