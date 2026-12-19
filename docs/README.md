@@ -65,6 +65,22 @@ The 2.x package exposes one skill, `coursehunter-graph`. Change CLI paths from `
 
 If you use the 1.x planner or study site, save a local copy of both skill directories outside the plugin cache before updating. You can also recover the [1.x planner and trainer from the last 1.x commit](https://github.com/yarikleto/coursehunter-plugin/tree/3722fd97b9ff2931798986a232d8096fa02289af/plugins/coursehunter/skills). That snapshot contains the tools. Your own study data stays in your workspace.
 
+For an existing GitHub marketplace installation, run the commands for your client and start a new session.
+
+**Codex**
+
+```sh
+codex plugin marketplace upgrade coursehunter-tools
+codex plugin add coursehunter@coursehunter-tools
+```
+
+**Claude Code**
+
+```sh
+claude plugin marketplace update coursehunter-tools
+claude plugin update coursehunter@coursehunter-tools
+```
+
 ## Catalog and graph
 
 <!-- catalog-stats:start -->
