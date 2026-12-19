@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Query the local CourseHunter catalogue (catalog.sqlite). Read SKILL.md for examples.
+"""Query the local CourseHunter catalog. Read SKILL.md for examples.
 
 Find courses:
   python3 ch.py tech kafka --level advanced              # a technology as the main subject (ids: ch.py techs)
@@ -7,11 +7,11 @@ Find courses:
   python3 ch.py search "event sourcing" --min-votes 10   # anything else: full-text, phrase hits first
   python3 ch.py search "system design" --min-interview 2 --format course --since 2024
 Check one:
-  python3 ch.py show grokaem-redis         # outcomes, prerequisites, lessons
+  python3 ch.py show linux-polnyy-kurs --watch 4,9,13 --json
   python3 ch.py show sistemnyy-dizayn-ekspress-kurs --watch 1-5,32-39   # duration of chosen lessons
   python3 ch.py related grokaem-redis
-Plan skeletons:
-  python3 ch.py path sd-interview --from system-design      # prerequisite chain (--from/--skip what is known)
+Traverse the graph:
+  python3 ch.py path sd-interview --from system-design      # prerequisite chain
 Browse: ch.py skills | techs [--group data] | categories [--topic backend] | stats
 """
 import argparse
@@ -36,6 +36,13 @@ def conn():
     return c
 
 
+def nonnegative_int(value):
+    count = int(value)
+    if count < 0:
+        raise argparse.ArgumentTypeError("expected a nonnegative count")
+    return count
+
+
 def add_filters(p):
     p.add_argument("--lang", help="ru | en | ... (course language)")
     p.add_argument("--level", help="comma list: beginner, beginner-intermediate, intermediate, intermediate-advanced, advanced, all-levels; or broad: beginner|intermediate|advanced")
@@ -50,13 +57,13 @@ def add_filters(p):
     p.add_argument("--since", help="added on or after YYYY or YYYY-MM")
     p.add_argument("--min-hours", type=float)
     p.add_argument("--max-hours", type=float)
-    p.add_argument("--video-only", action="store_true", help="exclude text-only courses")
+    p.add_argument("--video-only", action="store_true", help="require video lessons or an advertised duration, excluding text-only listings")
     p.add_argument("--format", help="comma list: course, bootcamp-or-program, conference-or-talks, workshop, podcast-or-interviews, text-course, other")
     p.add_argument("--min-interview", type=int, help="interview_value >= N (0-3, LLM-rated usefulness for SWE interviews)")
     p.add_argument("--sort", default="best", choices=["best", "score", "date", "rating", "votes", "hours", "relevance"],
                    help="best (default) = quality x focus x mild recency: well-rated, recent courses centred on few technologies beat sprawling ones; "
                         "score = Bayesian rating only; relevance = text match only (search)")
-    p.add_argument("--limit", type=int, default=25)
+    p.add_argument("--limit", type=nonnegative_int, default=25)
     p.add_argument("--json", action="store_true")
 
 
@@ -93,7 +100,7 @@ def where(a, extra=None):
     if a.max_hours is not None:
         w.append("c.hours > 0 AND c.hours <= ?"); args.append(a.max_hours)
     if a.video_only:
-        w.append("c.text_only = 0")
+        w.append("c.text_only = 0 AND (c.duration_min > 0 OR instr(',' || c.lessons_kind || ',', ',video,') > 0)")
     excl = getattr(a, "exclude", None)
     if excl:
         w.append(f"c.slug NOT IN ({','.join('?' * len(excl))})"); args += list(excl)
@@ -214,12 +221,48 @@ def cmd_list_by(kind):
     return f
 
 
+def select_lessons(lessons, spec):
+    """Resolve one-based catalog positions, preserving the first occurrence of each."""
+    by_number = {row["n"]: row for row in lessons}
+    wanted = {}
+    for part in spec.split(","):
+        m = re.fullmatch(r"\s*(\d+)\s*(?:-\s*(\d+))?\s*", part)
+        if not m:
+            sys.exit(f"bad --watch part '{part}' (use e.g. 1-5,12)")
+        lo, hi = int(m[1]), int(m[2] or m[1])
+        if not 1 <= lo <= hi or hi - lo >= len(lessons):
+            sys.exit(f"Invalid or unavailable lesson range: {part}")
+        for n in range(lo, hi + 1):
+            if n not in by_number:
+                sys.exit(f"Missing catalog lesson: {n}")
+            wanted[n] = by_number[n]
+    return list(wanted.values())
+
+
 def cmd_show(a):
     db = conn()
     r = db.execute("SELECT * FROM courses WHERE slug = ?", (a.slug,)).fetchone()
     if not r:
         sys.exit("no such slug; try: ch.py search <words>")
     d = dict(r)
+    les = db.execute("SELECT n, title, seconds, kind FROM lessons WHERE slug = ? ORDER BY n", (a.slug,)).fetchall()
+    matches = [l for l in les if not a.match or a.match.casefold() in (l["title"] or "").casefold()]
+    sel = select_lessons(les, a.watch) if a.watch is not None else []
+    tot = sum(l["seconds"] or 0 for l in sel)
+    rel = db.execute("SELECT c.slug, c.title, c.rating, c.rating_count FROM related r JOIN courses c ON c.slug = r.other WHERE r.slug = ?", (a.slug,)).fetchall()
+    if a.json:
+        # An explicit selection is independent of the preview limit and title filter.
+        rows = sel if a.watch else matches[:a.lessons]
+        print(json.dumps({
+            "course": d,
+            "lessons": [dict(l) for l in rows],
+            "available": len(les),
+            "matched": len(matches),
+            "knownSeconds": sum(l["seconds"] or 0 for l in rows),
+            "unknownDurations": sum(not l["seconds"] for l in rows),
+            "related": [x["slug"] for x in rel],
+        }, ensure_ascii=False))
+        return
     print(f"# {d['title']}" + (f"  [{d['title_original']}]" if d["title_original"] else ""))
     print(d["url"])
     for k in ["sources", "categories", "lang", "language", "hours", "lessons", "lessons_kind", "text_only", "rating", "rating_count",
@@ -242,12 +285,9 @@ def cmd_show(a):
     for k, title in (("skills_gained", "Expected skills (inferred)"), ("prerequisites", "Prerequisites (inferred)")):
         if d[k]:
             print(f"\n## {title}\n" + "\n".join("- " + x for x in d[k].split("\n")))
-    les = db.execute("SELECT n, title, seconds FROM lessons WHERE slug = ? ORDER BY n", (a.slug,)).fetchall()
     if les:
         print(f"\n## Lessons ({len(les)})")
-        matches = les
         if a.match:
-            matches = [l for l in les if a.match.casefold() in (l["title"] or "").casefold()]
             print(f"Matching lesson titles: {len(matches)}")
         for l in matches[: a.lessons]:
             dur = f"{l['seconds']//3600}:{l['seconds']%3600//60:02d}:{l['seconds']%60:02d}" if l["seconds"] else ""
@@ -258,24 +298,10 @@ def cmd_show(a):
         if free:
             print(f"   note: {len(free)} lessons are marked as free/YouTube (author's public copies): {', '.join(map(str, free[:30]))}")
     if a.watch:
-        want = set()
-        for part in a.watch.split(","):
-            m = re.match(r"\s*(\d+)\s*(?:-\s*(\d+))?\s*$", part)
-            if not m:
-                sys.exit(f"bad --watch part '{part}' (use e.g. 1-5,12)")
-            lo, hi = int(m.group(1)), int(m.group(2) or m.group(1))
-            if hi < lo or hi - lo >= len(les):
-                sys.exit(f"Invalid or unavailable lesson range: {part}")
-            want.update(range(lo, hi + 1))
-        if want - {lesson["n"] for lesson in les}:
-            sys.exit("Some requested lessons are missing from the catalog")
-        sel = [l for l in les if l["n"] in want]
-        tot = sum(l["seconds"] or 0 for l in sel)
         print(f"\n## Watch {a.watch}: {len(sel)} lessons, {tot // 3600}h {tot % 3600 // 60:02d}m {tot % 60:02d}s"
               + (f" (unknown duration for {sum(1 for l in sel if not l['seconds'])})" if any(not l['seconds'] for l in sel) else ""))
         for l in sel:
             print(f"{l['n']:>3}. {l['title']}")
-    rel = db.execute("SELECT c.slug, c.title, c.rating, c.rating_count FROM related r JOIN courses c ON c.slug = r.other WHERE r.slug = ?", (a.slug,)).fetchall()
     if rel:
         print("\n## Related courses from CourseHunter")
         for x in rel:
@@ -292,14 +318,20 @@ def cmd_related(a):
 
 def cmd_skills(a):
     db = conn()
-    for r in db.execute("SELECT * FROM skills ORDER BY grp, id"):
+    rows = db.execute("SELECT * FROM skills ORDER BY grp, id")
+    if a.json:
+        return out_rows(rows, a)
+    for r in rows:
         print(f"{r['grp']:<11} {r['id']:<20} primary={r['n_primary']:<4} mention={r['n_secondary']:<4} requires=[{r['requires']}]  {r['name']}")
 
 
 def cmd_techs(a):
     db = conn()
     q = "SELECT * FROM technologies" + (" WHERE grp = ?" if a.group else "") + " ORDER BY grp, n_primary DESC"
-    for r in db.execute(q, (a.group,) if a.group else ()):
+    rows = db.execute(q, (a.group,) if a.group else ())
+    if a.json:
+        return out_rows(rows, a)
+    for r in rows:
         print(f"{r['grp']:<9} {r['id']:<22} primary={r['n_primary']:<4} mention={r['n_secondary']:<4} {r['name']}")
 
 
@@ -309,6 +341,8 @@ def cmd_categories(a):
         rows = db.execute("SELECT c.* FROM categories c JOIN topic_category t ON t.category = c.slug WHERE t.topic = ? ORDER BY n_courses DESC", (a.topic,))
     else:
         rows = db.execute("SELECT * FROM categories ORDER BY n_courses DESC")
+    if a.json:
+        return out_rows(rows, a)
     for r in rows:
         print(f"{r['slug']:<40} {r['n_courses']:>5}  [{r['topics']}]  {r['name']}")
     if not a.topic:
@@ -358,7 +392,7 @@ def cmd_path(a):
     result = []
     for i, s in enumerate(steps, 1):
         if not a.json:
-            print(f"\n=== Step {i}: {names.get(s, s)} ({s}) ===")
+            print(f"\n=== Skill {i}: {names.get(s, s)} ({s}) ===")
         a.skill = s
         w, args = where(a)
         order = ORDER[a.sort if a.sort in ORDER and a.sort != "relevance" else "best"]
@@ -378,6 +412,12 @@ def cmd_path(a):
 def cmd_stats(a):
     db = conn()
     one = lambda q: db.execute(q).fetchone()[0]
+    if a.json:
+        counts = {name: one(f"select count(*) from {name}") for name in
+                  ("courses", "lessons", "skills", "technologies", "categories", "topics")}
+        counts["latest_fetch"] = one("select max(fetched) from courses")
+        print(json.dumps(counts))
+        return
     print("courses:", one("select count(*) from courses"), " hours:", one("select round(sum(hours)) from courses"))
     print("by lang:", [tuple(r) for r in db.execute("select lang, count(*) from courses group by lang order by 2 desc")])
     print("by level:", [tuple(r) for r in db.execute("select level, count(*) from courses group by level order by 2 desc")])
@@ -399,7 +439,7 @@ def main():
         add_filters(p); p.set_defaults(f=cmd_list_by(kind))
     p = sp.add_parser("path", help="prerequisite chain for skill(s) with top courses at each step")
     p.add_argument("skill_id", help="skill id or comma list")
-    p.add_argument("--per-skill", type=int, default=3)
+    p.add_argument("--per-skill", type=nonnegative_int, default=3)
     p.add_argument("--from", dest="start", help="start the chain at this skill (drop the earlier prerequisites)")
     p.add_argument("--outline", action="store_true", help="only show the prerequisite chain")
     p.add_argument("--skip", help="already demonstrated skills, pruning their prerequisite branches")
@@ -407,15 +447,25 @@ def main():
     p = sp.add_parser("show", help="full card of one course")
     p.add_argument("slug")
     p.add_argument("--match", help="filter lesson titles by substring, keeping original numbers")
-    p.add_argument("--lessons", type=int, default=60)
+    p.add_argument("--lessons", type=nonnegative_int, default=60)
     p.add_argument("--watch", help="lesson numbers to watch, e.g. 1-5,12,20-25: prints them with the total duration")
+    p.add_argument("--json", action="store_true", help="return metadata and selected lessons in request order")
     p.set_defaults(f=cmd_show)
     p = sp.add_parser("related", help="site's 'similar courses' links, both directions")
     p.add_argument("slug"); p.add_argument("--json", action="store_true"); p.set_defaults(f=cmd_related)
-    sp.add_parser("skills", help="skill graph nodes with counts").set_defaults(f=cmd_skills)
-    p = sp.add_parser("techs", help="technology tags with counts"); p.add_argument("--group"); p.set_defaults(f=cmd_techs)
-    p = sp.add_parser("categories", help="site categories"); p.add_argument("--topic"); p.set_defaults(f=cmd_categories)
-    sp.add_parser("stats").set_defaults(f=cmd_stats)
+    for name, handler, help_text in [
+        ("skills", cmd_skills, "skill graph nodes with counts"),
+        ("techs", cmd_techs, "technology tags with counts"),
+        ("categories", cmd_categories, "site categories"),
+        ("stats", cmd_stats, "catalog counts"),
+    ]:
+        p = sp.add_parser(name, help=help_text)
+        p.add_argument("--json", action="store_true")
+        if name == "techs":
+            p.add_argument("--group")
+        if name == "categories":
+            p.add_argument("--topic")
+        p.set_defaults(f=handler)
     a = ap.parse_args()
     try:
         a.f(a)

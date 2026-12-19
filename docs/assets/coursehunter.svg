@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="380" viewBox="0 0 1440 380" role="img" aria-labelledby="title desc">
   <title id="title">CourseHunter</title>
-  <desc id="desc">A learning advisor for Claude Code and Codex. An open book with a star sits at the center of a network of lessons.</desc>
+  <desc id="desc">A course graph for Claude Code and Codex. An open book with a star sits at the center of a network of lessons.</desc>
   <defs>
     <radialGradient id="sky" cx="79%" cy="47%" r="77%">
       <stop stop-color="#104554"/>
@@ -56,7 +56,7 @@
     </g>
     <g font-family="Arial, Helvetica, sans-serif">
       <text x="74" y="195" font-weight="700" font-size="111" letter-spacing="-5" fill="#f8fbff">Course<tspan fill="#70efd1">Hunter</tspan></text>
-      <text x="80" y="262" font-size="35" fill="#cfdfeb" letter-spacing="-.55">A learning advisor for Claude Code and Codex</text>
+      <text x="80" y="262" font-size="35" fill="#cfdfeb" letter-spacing="-.55">A course graph for Claude Code and Codex</text>
     </g>
   </g>
 </svg>

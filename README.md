@@ -1,28 +1,49 @@
 <p align="center">
-  <img src="docs/assets/coursehunter.svg" width="100%" alt="CourseHunter — a learning advisor for Claude Code and Codex">
+  <img src="docs/assets/coursehunter.svg" width="100%" alt="CourseHunter course graph for agents">
 </p>
 <p align="center">
   <a href="docs/README.md#catalog-and-graph"><img src="docs/assets/graph.svg" alt="Graph updated Nov 21, 2026 · 6,867 courses · 390,928 lessons"></a>
 </p>
 
-<p align="center">
-  <strong>Get a learning plan based on what you already know and where you want to go.</strong>
-</p>
+# CourseHunter graph
 
-The CourseHunter plugin helps your agent figure out what to learn next. Whether you're preparing for an interview or moving into a new role, the agent uses your experience, goal, and available time to pick lessons and practice tasks. It can turn that plan into a personal study site you open in your browser.
+Search course and lesson metadata offline from Claude Code, Codex, or any program that reads JSON. Look up prerequisites, find courses that cover a technology, and retrieve the exact lesson positions, titles and durations behind a match.
 
-<p align="center">
-  <strong><a href="docs/README.md#claude-code">Install for Claude Code</a> &nbsp; · &nbsp; <a href="docs/README.md#codex">Install for Codex</a></strong> &nbsp; · &nbsp; <a href="docs/README.md">Read the guide</a>
-</p>
+[Install the plugin](docs/README.md#installation) · [Query reference](docs/README.md#queries) · [Maintain the snapshot](docs/MAINTENANCE.md)
 
-## How to use it
+## Install
 
-1. **Share your background and goal.** Start a Claude Code or Codex session with the plugin installed. Attach your résumé if your app supports it, point the agent to a file in your study folder, or paste the relevant parts of your LinkedIn profile. You can also add a job posting you're aiming for. A short description of your experience and goal works too.
-2. **Ask for a plan.** The agent can ask a follow-up question or give you a quick task to see what you already know. It uses the course graph to see which lessons teach each topic and what to learn first. It picks the lessons you need, skips topics you can already apply, and fits the plan to your schedule. [How the course graph works](docs/README.md#catalog-and-graph)
-3. **Study in your browser.** Ask the agent to build and launch the study site from your plan. Open the local link to see what to do next. The site shows which lessons to watch, links to the courses, and gives you exercises and quizzes. It saves your notes and progress so you can pick up where you left off. Some courses require a CourseHunter account or paid access. [CourseHunter catalog](https://coursehunter.net/)
+**Upgrading from 1.x?** The 2.0 plugin ships only the graph. [Keep a copy of the 1.x trainer and update your CLI paths](docs/README.md#upgrading-from-1x) before upgrading.
 
-### Example prompt
+### Claude Code
 
-> Use CourseHunter. I've shared my résumé and a job posting for a senior backend role. I have four weeks and can study three hours a week. Help me figure out what I need to practice for the interview. Pick the relevant lessons, add exercises and quick checks, then build and launch a study site so I can work through the plan in my browser.
+```sh
+claude plugin marketplace add yarikleto/coursehunter-plugin
+claude plugin install coursehunter@coursehunter-tools
+```
 
-[Preview the study app](docs/assets/study-plan.png) · [Try the SQL demo](docs/README.md#try-the-sql-demo) · [Explore other goals](docs/README.md#skills)
+### Codex
+
+```sh
+codex plugin marketplace add yarikleto/coursehunter-plugin
+codex plugin add coursehunter@coursehunter-tools
+```
+
+Start a new session after installing. See [installation](docs/README.md#installation) to use a local checkout.
+
+## Try it
+
+From a checkout, use Python 3.10+ with SQLite FTS5. The first query creates a local index.
+
+```sh
+graph=plugins/coursehunter/skills/coursehunter-graph
+python3 "$graph/ch.py" search "event sourcing" --limit 3 --json
+python3 "$graph/ch.py" path sd-interview --outline --json
+python3 "$graph/ch.py" show linux-polnyy-kurs --watch 4,9,13 --json
+```
+
+An agent can also call the [coursehunter-graph skill](plugins/coursehunter/skills/coursehunter-graph/SKILL.md).
+
+> Find three English courses that teach Kafka as a primary subject and have an indexed lesson with “consumer group” in its title. For each course, return its URL and the first matching lesson's number, title and duration.
+
+The plugin provides metadata and graph tools. The calling project owns its curriculum, UI and user data. Course videos remain with their providers and may require an account.

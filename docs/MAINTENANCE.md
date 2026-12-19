@@ -11,7 +11,7 @@ Run these commands from the repository root. Catalog refresh needs Python 3.10+ 
 1. Check `git status --short` and keep any existing edits. Record the current counts and preview up to 30 new courses.
 
    ```sh
-   catalog_dir=plugins/coursehunter/skills/coursehunter-plan
+   catalog_dir=plugins/coursehunter/skills/coursehunter-graph
    git status --short
    python3 "$catalog_dir/ch.py" stats
    python3 "$catalog_dir/refresh.py" --limit 30
@@ -47,7 +47,7 @@ The snapshot at `data/courses.jsonl.gz` has one JSON record per course. Changes 
 
 - Compare new tags with the title, syllabus, and language. Primary tags indicate substantial coverage of a topic. Secondary tags indicate partial coverage. Check short names in context because a category can cover more than a specific course teaches.
 - Map new categories to topics in `data/taxonomy.json`. When adding a skill, put existing prerequisite IDs in `requires` and verify the order with `ch.py path ID --outline`. Updated tagging rules apply to new and changed listings. Existing tags remain in the snapshot.
-- The graph export has `nodes` and `edges`. ID prefixes distinguish skills, skill groups, technologies, topics, categories, sources, and courses. Use `prerequisite_of` for study order. The `related` edge identifies similar material.
+- The graph export has `nodes` and `edges`. ID prefixes distinguish skills, skill groups, technologies, topics, categories, sources, and courses. Use `prerequisite_of` for prerequisite traversal. The `related` edge identifies similar material.
 
 ## Prepare a plugin release
 

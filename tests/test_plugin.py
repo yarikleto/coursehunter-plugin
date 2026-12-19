@@ -1,4 +1,5 @@
 """Offline checks for the packaged plugin. Run with python3 -m unittest discover -s tests."""
+import argparse
 import gzip
 import json
 import os
@@ -13,11 +14,11 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "plugins/coursehunter/skills"
-SEARCH = SKILLS / "coursehunter-plan"
-SITE = SKILLS / "study-site"
+SEARCH = SKILLS / "coursehunter-graph"
 sys.path.insert(0, str(SEARCH))
 import catalog
 import catalog_docs
+import ch
 import refresh
 
 
@@ -38,7 +39,7 @@ class PluginTest(unittest.TestCase):
         self.assertEqual(result.returncode == 0, ok, result.stderr or result.stdout)
         return result.stdout
 
-    def test_goal_without_resume(self):
+    def test_search_and_dependencies(self):
         cli = SEARCH / "ch.py"
         path = json.loads(self.run_tool(cli, "path", "sd-interview", "--skip", "system-design",
                                        "--outline", "--json"))
@@ -52,6 +53,22 @@ class PluginTest(unittest.TestCase):
         self.assertIn("4 lessons, 0h 18m 27s", card)
         self.run_tool(cli, "show", slug, "--watch", "999999", ok=False)
 
+    def test_lesson_search_with_primary_technology(self):
+        cli = SEARCH / "ch.py"
+        hits = json.loads(self.run_tool(cli, "search", "consumer group", "--tech", "kafka",
+                                       "--primary", "--lang", "en", "--limit", "3", "--json"))
+        self.assertEqual(len(hits), 3)
+        for hit in hits:
+            self.assertIn("kafka", hit["tech"].split(","))
+            self.assertEqual(hit["lang"], "en")
+            card = json.loads(self.run_tool(cli, "show", hit["slug"], "--match",
+                                           "consumer group", "--lessons", "1", "--json"))
+            self.assertEqual(len(card["lessons"]), 1)
+            lesson = card["lessons"][0]
+            self.assertIn("consumer group", lesson["title"].casefold())
+            self.assertGreater(lesson["n"], 0)
+            self.assertGreater(lesson["seconds"], 0)
+
     def test_graph(self):
         graph = json.loads(self.run_tool(SEARCH / "catalog.py"))
         nodes = {node["id"] for node in graph["nodes"]}
@@ -60,6 +77,24 @@ class PluginTest(unittest.TestCase):
         for edge in graph["edges"]:
             self.assertIn(edge["from"], nodes)
             self.assertIn(edge["to"], nodes)
+
+    def test_refresh_tags_in_context(self):
+        # Titles and descriptions can contain short names inside unrelated words.
+        cases = [
+            ("_tech", "rails", "Ruby on Rails", "LLM Gateways and Guardrails"),
+            ("_tech", "pwa", "Offline apps with Service Workers", "Testing with Mock Service Worker"),
+            ("_skills", "networking", "The OSI model", "Composing a design proposal"),
+            ("_skills", "db-internals", "PostgreSQL изнутри", "Протокол изнутри"),
+            ("_skills", "ai-system-design", "Agentic System Design Interview", "System Design, Visually Explained"),
+            ("_skills", "ai-system-design", "Проектирование ML-систем", "System Design в иллюстрации"),
+        ]
+        for field, tag, positive, negative in cases:
+            for title, expected in ((positive, "primary"), (negative, None)):
+                with self.subTest(tag=tag, title=title):
+                    metadata = {"@type": "Course", "name": title, "inLanguage": "en"}
+                    page = f'<script type="application/ld+json">{json.dumps(metadata)}</script>'
+                    course = refresh.prepare(refresh.parse("sample", page))
+                    self.assertEqual(course[field].get(tag), expected)
 
     def test_published_catalog_stats(self):
         with sqlite3.connect(":memory:") as db:
@@ -94,82 +129,52 @@ class PluginTest(unittest.TestCase):
         self.assertEqual(snapshot.read_bytes(), before)
         self.assertEqual({path: (docs_root / path).read_bytes() for path in public_files}, docs_before)
 
-    def test_study_site(self):
-        target = self.folder / "study site"
-        shutil.copytree(SITE / "example", target)
-        tool = SITE / "scripts/build.py"
-        self.run_tool(tool, "init", target)
-        self.assertIn("OK", self.run_tool(tool, "validate", target))
-        self.assertIn("SQL joins", self.run_tool(SITE / "scripts/status.py", target))
-        path = target / "data/plan.json"
-        plan = json.loads(path.read_text())
-        plan.update(mode="scheduled", start="2026-12-14", hoursPerWeek=0.5)
-        path.write_text(json.dumps(plan))
-        self.assertIn("budget", self.run_tool(tool, "validate", target, ok=False))
-        plan["hoursPerWeek"] = 0.75
-        path.write_text(json.dumps(plan))
-        self.run_tool(tool, "validate", target)
-        plan["weeks"][0]["items"][0]["questions"] = ["joins-999"]
-        path.write_text(json.dumps(plan))
-        self.assertIn("unknown question", self.run_tool(tool, "validate", target, ok=False))
+    def test_machine_readable_graph(self):
+        cli = SEARCH / "ch.py"
+        for kind in ["skills", "techs", "categories", "stats"]:
+            self.assertTrue(json.loads(self.run_tool(cli, kind, "--json")))
+        data = json.loads(self.run_tool(cli, "show", "linux-polnyy-kurs", "--watch",
+                                        "13,4,9,4", "--lessons", "0", "--json"))
+        self.assertEqual([r["n"] for r in data["lessons"]], [13, 4, 9])
+        self.assertEqual(data["knownSeconds"], 779)
+        self.assertEqual(data["unknownDurations"], 0)
+        self.assertEqual(data["course"]["url"], "https://coursehunter.net/course/linux-polnyy-kurs")
+        filtered = json.loads(self.run_tool(cli, "show", "linux-polnyy-kurs", "--match", "bash",
+                                             "--lessons", "1", "--json"))
+        self.assertEqual(len(filtered["lessons"]), 1)
+        self.assertGreaterEqual(filtered["matched"], 2)
+        self.assertEqual(filtered["lessons"][0]["n"], 9)
+        for bad in ["", "4,", "0", "2-1", "1-99999999", "9999", "2,a"]:
+            self.run_tool(cli, "show", "linux-polnyy-kurs", "--watch", bad, "--json", ok=False)
 
-    def test_study_publication(self):
-        site = self.folder / "publication"
-        shutil.copytree(SITE / "example", site)
-        tool = SITE / "scripts/build.py"
-        self.run_tool(tool, "validate", site, "--strict")
-        path = site / "data/plan.json"
-        index = site / "data/questions/index.json"
-        plan = json.loads(path.read_text())
-        plan.update(mode="scheduled", start="2026-12-14", end="2026-12-20",
-                    hoursPerWeek=0.75, dailyNewQuestions=0)
-        week = plan["weeks"][0]
-        week["start"] = plan["start"]
-        path.write_text(json.dumps(plan))
-        self.run_tool(tool, "validate", site, "--strict")
-        index.write_text("untouched")
-        project = week["items"][-1]
-        project.pop("tasks")
-        project["questions"] = ["joins-002"]
-        project["topics"] = []
-        week.pop("goal")
-        week["start"] = "2026-12-15"
-        path.write_text(json.dumps(plan))
-        output = self.run_tool(tool, "validate", site, "--strict", ok=False)
-        for expected in ("missing goal", "expected start", "observable tasks", "undeclared item topic",
-                         "missing required open", "no assignment links this question"):
-            self.assertIn(expected, output)
-        self.assertEqual(index.read_text(), "untouched")
-        self.run_tool(tool, "validate", site)
-        plan["dailyNewQuestions"] = -1
-        plan["links"] = [{"title": "Missing", "url": "/files/missing.md"}]
-        path.write_text(json.dumps(plan))
-        output = self.run_tool(tool, "validate", site, "--strict", ok=False)
-        self.assertIn("dailyNewQuestions", output)
-        self.assertIn("missing or unsafe material", output)
+    def test_package_exposes_only_graph(self):
+        self.assertEqual([p.parent.name for p in SKILLS.glob("*/SKILL.md")], ["coursehunter-graph"])
+        manifests = [json.loads((SKILLS.parent / folder / "plugin.json").read_text())
+                     for folder in (".claude-plugin", ".codex-plugin")]
+        self.assertEqual(manifests[0]["version"], manifests[1]["version"])
+        for manifest in manifests:
+            self.assertEqual(manifest["name"], "coursehunter")
 
-    def test_study_quiz_rejects_invalid_keys(self):
-        site = self.folder / "bad keys"
-        shutil.copytree(SITE / "example", site)
-        bank = site / "data/questions/joins.json"
-        data = json.loads(bank.read_text())
-        data["questions"][0]["answer"] = [1, 1]
-        data["questions"][1]["answer"] = [False]
-        bank.write_text(json.dumps(data))
-        output = self.run_tool(SITE / "scripts/build.py", "validate", site, "--topic", "joins", ok=False)
-        self.assertIn("duplicate answer index", output)
-        self.assertIn("option indices", output)
+    def test_result_limits(self):
+        cli = SEARCH / "ch.py"
+        for args in [("search", "event sourcing", "--limit"), ("tech", "kafka", "--limit"),
+                     ("path", "sd-interview", "--per-skill"), ("show", "linux-polnyy-kurs", "--lessons")]:
+            with self.subTest(args=args):
+                self.run_tool(cli, *args, "-1", "--json", ok=False)
+        self.assertEqual(json.loads(self.run_tool(cli, "search", "--limit", "0", "--json")), [])
+        info = json.loads(self.run_tool(cli, "show", "linux-polnyy-kurs", "--lessons", "0", "--json"))
+        self.assertEqual(info["lessons"], [])
+        self.assertGreater(info["available"], 0)
 
-    def test_feedback_is_for_latest_attempt(self):
-        site = self.folder / "feedback"
-        shutil.copytree(SITE / "example", site)
-        state = site / "state"
-        state.mkdir()
-        tool = SITE / "scripts/feedback.py"
-        answers = {"joins-003": [{"at": "first"}, {"at": "second"}]}
-        (state / "answers.json").write_text(json.dumps(answers))
-        review = state / "review.json"
-        for stamp, merged in [("second", 1), ("first", 0), (None, 0)]:
-            review.write_text(json.dumps({"joins-003": {"forAt": stamp, "score": 9}}))
-            self.assertIn(f"merged {merged}", self.run_tool(tool, "add", site, review))
-        self.assertEqual(json.loads(self.run_tool(tool, "pending", site)), [])
+    def test_video_filter(self):
+        parser = argparse.ArgumentParser()
+        ch.add_filters(parser)
+        where, params = ch.where(parser.parse_args(["--video-only"]))
+        with sqlite3.connect(":memory:") as db:
+            db.execute("CREATE TABLE courses(slug, text_only, duration_min, lessons_kind)")
+            db.executemany("INSERT INTO courses VALUES(?,?,?,?)", [
+                ("missing", 0, 0, ""), ("text", 1, 0, ""), ("recording", 0, 0, "video"),
+                ("duration", 0, 5, ""), ("mixed", 0, 0, "slides,video"),
+            ])
+            slugs = {slug for slug, in db.execute("SELECT slug FROM courses c" + where, params)}
+        self.assertEqual(slugs, {"recording", "duration", "mixed"})

@@ -7,8 +7,8 @@
     {
       "name": "coursehunter",
       "source": "./plugins/coursehunter",
-      "description": "Find CourseHunter courses for a goal, build a learning path and turn it into a local study app."
+      "description": "Query the offline CourseHunter graph for courses, lesson metadata, skill prerequisites and technology coverage."
     }
   ],
-  "description": "Goal-based course selection and a personal study app"
+  "description": "Offline course graph for agents"
 }

@@ -297,7 +297,7 @@
   ],
   "pwa": [
    "PWA / Service Workers",
-   "\\bpwa\\b|progressive web app|service worker",
+   "\\bpwa\\b|progressive web app|(?<!mock )\\bservice workers?\\b",
    [
     "progressive-web-app-pwa"
    ]
@@ -432,7 +432,7 @@
   ],
   "rails": [
    "Ruby on Rails",
-   "rails",
+   "\\brails\\b",
    [
     "ror"
    ]

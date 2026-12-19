@@ -52,7 +52,7 @@
    "requires": [
     "cs-basics"
    ],
-   "title_re": "\\bnetwork(ing)?\\b(?! effect)|компьютерн\\w* сет|сетев\\w* (протокол|технолог|программирован|модел|стек)|\\btcp\\b|\\budp\\b|http/?[123]|протокол\\w* http|\\bdns\\b|\\btls\\b|websocket|вебсокет|\\bquic\\b|\\bcdn\\b|osi"
+   "title_re": "\\bnetwork(ing)?\\b(?! effect)|компьютерн\\w* сет|сетев\\w* (протокол|технолог|программирован|модел|стек)|\\btcp\\b|\\budp\\b|http/?[123]|протокол\\w* http|\\bdns\\b|\\btls\\b|websocket|вебсокет|\\bquic\\b|\\bcdn\\b|\\bosi\\b"
   },
   {
    "id": "algorithms",
@@ -134,7 +134,7 @@
    "requires": [
     "databases"
    ],
-   "title_re": "database internals|внутренн\\w* устройств\\w* (бд|баз|postgres)|postgres\\w* (изнутри|internals)|изнутри|mvcc|b-?tree|lsm|storage engine|изоляци\\w* транзакц|isolation level|transaction|транзакци|replication|репликаци|sharding|шардирован|партиционирован|partitioning|designing data[- ]intensive|высоконагруженн\\w* приложени"
+   "title_re": "database internals|внутренн\\w* устройств\\w* (бд|баз|postgres)|postgres\\w* (изнутри|internals)|(?:бд|баз\\w* данных|mysql|sqlite) изнутри|mvcc|b-?tree|lsm|storage engine|изоляци\\w* транзакц|isolation level|transaction|транзакци|replication|репликаци|sharding|шардирован|партиционирован|partitioning|designing data[- ]intensive|высоконагруженн\\w* приложени"
   },
   {
    "id": "caching-messaging",
@@ -535,7 +535,7 @@
     "llm-engineering",
     "system-design"
    ],
-   "title_re": "(ml|machine learning|ai|ии|llm|genai|generative ai).*(system design|проектировани\\w* систем)|(system design|проектировани\\w* (ии|ml|ai)).*(ml|ai|ии|llm)|проектировани\\w* (ии|ml|ai)[- ]систем"
+   "title_re": "\\b(?:ml|machine learning|ai|ии|llm|genai|generative ai|agentic|агентн\\w*)\\b.*\\b(?:system design|проектировани\\w* систем\\w*)\\b|\\b(?:system design|проектировани\\w* систем\\w*)\\b.*\\b(?:ml|machine learning|ai|ии|llm|genai|generative ai|agentic|агентн\\w*)\\b|проектировани\\w* \\b(?:ml|machine learning|ai|ии|llm|genai|generative ai|agentic|агентн\\w*)\\b[- ]систем"
   },
   {
    "id": "ai-coding",
