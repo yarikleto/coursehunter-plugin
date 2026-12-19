@@ -68,7 +68,7 @@ If you use the 1.x planner or study site, save a local copy of both skill direct
 ## Catalog and graph
 
 <!-- catalog-stats:start -->
-The catalog contains 6,867 courses, 390,928 lesson records, 42 skills, and 173 technologies. The graph has 8,116 nodes and 93,918 edges. The most recent listing fetch was November 21, 2026.
+The catalog contains 6,897 courses, 391,603 lesson records, 42 skills, and 173 technologies. The graph has 8,154 nodes and 94,435 edges. The most recent listing fetch was December 19, 2026.
 <!-- catalog-stats:end -->
 
 Editorial and automated tags distinguish primary and secondary coverage. Prerequisite links are inferred dependencies. Inspect the lesson titles before relying on a match. [CourseHunter](https://coursehunter.net/)

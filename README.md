@@ -2,7 +2,7 @@
   <img src="docs/assets/coursehunter.svg" width="100%" alt="CourseHunter course graph for agents">
 </p>
 <p align="center">
-  <a href="docs/README.md#catalog-and-graph"><img src="docs/assets/graph.svg" alt="Graph updated Nov 21, 2026 · 6,867 courses · 390,928 lessons"></a>
+  <a href="docs/README.md#catalog-and-graph"><img src="docs/assets/graph.svg" alt="Graph updated Dec 19, 2026 · 6,897 courses · 391,603 lessons"></a>
 </p>
 
 # CourseHunter graph
